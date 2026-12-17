@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fluxograma do pedido</title>
+<meta name="claude:search" content="Editor de fluxograma no navegador para o desafio de calcular o total de um pedido de lanchonete. A pessoa arrasta blocos de início, entrada, processo, decisão em losango, saída e fim, liga com setas, executa passo a passo vendo as variáveis e verifica a solução com pedidos de teste. Cabeçalho fino, três colunas: o enunciado à esquerda, a área quadriculada para desenhar no meio e as ações à direita.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Encode+Sans:wght@600;700&family=Roboto+Flex:opsz,wght@8..144,400;8..144,500;8..144,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0f26);--ink:light-dark(#0b1a3a,#e9edff);--blue:#052FD3;--blue2:light-dark(#052FD3,#7d95ff);--pane:light-dark(#f1f3fa,#141b3d);--grid:light-dark(#d9deee,#222b55);--muted:light-dark(#4c5a7d,#a9b3d6);--ok:light-dark(#08784a,#4ad68c);--bad:light-dark(#c2261b,#ff8a7e);--hot:#ff5a36;--io:light-dark(#e2f5ef,#0f3029);--io2:light-dark(#0f8a6e,#3fcfa9);--dec:light-dark(#fff0dd,#3a2a12);--dec2:light-dark(#d9740b,#ffaa4d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 'Roboto Flex',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Encode Sans',system-ui,sans-serif;line-height:1.1;margin:0}
+header{background:var(--blue);color:#fff;padding:8px 16px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+header h1{font-size:18px}
+header span{font-size:14px;opacity:.85}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.chips span{background:var(--blue);color:#fff;border-radius:999px;padding:4px 14px;font-weight:700;font-size:15px}
+main{padding:12px 16px 16px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.tools .sep{flex:1}
+button{font:500 15px/1 'Roboto Flex',system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:2px solid var(--blue2);background:var(--bg);color:var(--blue2);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button:hover{background:var(--pane)}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+button.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+button.pri:hover{filter:brightness(1.15);background:var(--blue)}
+button.del{border-color:var(--bad);color:var(--bad)}
+.ico{display:inline-block;width:22px;height:14px;border:2px solid currentColor}
+.i-inicio{border-radius:9px}.i-processo{border-radius:2px}.i-entrada,.i-saida{transform:skewX(-18deg)}
+.i-decisao{width:13px;height:13px;transform:rotate(45deg);margin:0 4px}
+.grid{display:grid;grid-template-columns:280px minmax(0,1fr) 320px;gap:16px;align-items:start}
+.col{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;display:grid;gap:12px;align-content:start}
+.pedido{display:block}.pedido h2{font-size:21px}.pedido h3{font-size:16px;margin:14px 0 4px}
+.pedido p,.pedido li{font-size:15px;margin:4px 0}.pedido ol{margin:0;padding-left:20px}
+.pedido code{font:14px ui-monospace,Consolas,monospace}
+@media(max-width:1180px){.grid{grid-template-columns:minmax(0,1fr) 320px}.pedido{grid-column:1/-1;position:static;max-height:none}}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}.col{position:static;max-height:none}}
+#wrap{height:max(420px,calc(100vh - 130px));overflow:auto;border-radius:12px;border:2px solid var(--grid);background:var(--bg)}
+#cv{position:relative;width:1300px;height:1100px;background-image:radial-gradient(var(--grid) 1.4px,transparent 1.6px);background-size:22px 22px}
+#ln{position:absolute;left:0;top:0;width:1300px;height:1100px;pointer-events:none;overflow:visible}
+#blocks{position:absolute;inset:0;pointer-events:none}
+.ln{fill:none;stroke:var(--muted);stroke-width:2}
+.hit{fill:none;stroke:transparent;stroke-width:16;pointer-events:stroke;cursor:pointer}
+g.sel .ln{stroke:var(--hot);stroke-width:3}
+.tmp{fill:none;stroke:var(--hot);stroke-width:2;stroke-dasharray:6 5}
+.ah{fill:var(--muted)}
+.lbl{font:700 12px 'Roboto Flex',sans-serif;fill:var(--dec2)}
+.b{position:absolute;transform:translateX(-50%);min-width:150px;max-width:360px;padding:14px 24px;text-align:center;font:500 15px/1.35 'Roboto Flex',sans-serif;color:var(--ink);cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;white-space:pre-wrap;pointer-events:auto;z-index:1}
+.b::before{content:'';position:absolute;inset:0;z-index:-1;border:2px solid var(--blue2);background:var(--bg);border-radius:6px}
+.t-inicio,.t-fim{color:#fff;font-weight:700;min-width:120px;font-family:'Encode Sans',sans-serif}
+.t-inicio::before,.t-fim::before{border-radius:999px;background:var(--blue);border-color:var(--blue)}
+.t-entrada::before,.t-saida::before{transform:skewX(-14deg);background:var(--io);border-color:var(--io2)}
+.t-decisao{min-width:210px;min-height:104px;padding:30px 52px;display:grid;place-items:center}
+.t-decisao::before{display:none}
+.dia{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible}
+.dia polygon{fill:var(--dec);stroke:var(--dec2);stroke-width:2;vector-effect:non-scaling-stroke}
+.tx{pointer-events:none}
+.sel::before{box-shadow:0 0 0 5px light-dark(rgba(5,47,211,.22),rgba(125,149,255,.35))}
+.sel .dia polygon{stroke-width:4}
+.cur::before{border-color:var(--hot)!important;border-width:4px}
+.cur .dia polygon{stroke:var(--hot);stroke-width:5}
+.err::before{border-color:var(--bad)!important;border-style:dashed;border-width:3px}
+.err .dia polygon{stroke:var(--bad);stroke-dasharray:7 5;stroke-width:3}
+.port{position:absolute;left:50%;bottom:-10px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--blue2);border:4px solid var(--bg);cursor:crosshair;touch-action:none}
+.p-in{bottom:auto;top:-10px;background:var(--bg);border:4px solid var(--blue2)}
+.p-sim,.p-nao{bottom:auto;top:50%;width:auto;height:26px;margin:-13px 0 0;padding:0 9px;border-radius:13px;border-width:3px;background:var(--dec2);color:#fff;font:700 12px/20px 'Roboto Flex',sans-serif}
+.p-sim{left:-22px}.p-nao{left:auto;right:-22px}
+.note{font-size:14px;color:var(--muted);margin:8px 0 0}
+aside{display:grid;gap:12px}
+.card{background:var(--pane);border-radius:12px;padding:16px}
+.card h2{font-size:19px;margin-bottom:8px}
+.hint{font-size:14px;color:var(--muted);margin:0 0 10px}
+textarea{width:100%;min-height:96px;font:16px/1.4 ui-monospace,Consolas,monospace;padding:10px;border-radius:8px;border:2px solid var(--grid);background:var(--bg);color:var(--ink);resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#status{font-size:15px;margin:10px 0 0;font-weight:500}
+#status.bad,.bad{color:var(--bad)}
+.good{color:var(--ok)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+td{padding:5px 6px;border-top:1px solid var(--grid)}
+td:first-child{font-family:ui-monospace,Consolas,monospace;font-size:14px}
+td:last-child{text-align:right;font-weight:700}
+#out{margin:8px 0 0;padding:10px 12px;border-radius:8px;background:var(--bg);font:15px/1.4 ui-monospace,Consolas,monospace;min-height:40px;white-space:pre-wrap}
+#ask label{display:block;font:14px ui-monospace,Consolas,monospace;margin-top:8px}
+#ask input{width:100%;min-height:44px;font-size:16px;padding:0 10px;border-radius:8px;border:2px solid var(--hot);background:var(--bg);color:var(--ink)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin-top:4px;cursor:pointer}
+.chk input{width:20px;height:20px;margin-top:2px;accent-color:#052FD3}
+#tests{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+#tests li{background:var(--bg);border-radius:8px;padding:8px 10px;font-size:15px}
+#tests b{display:block}
+#txt{margin:0;padding:10px 12px;border-radius:8px;background:var(--bg);font:14px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;max-height:260px;overflow:auto}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><h1>Desafio: Calculando pedidos</h1><span>Pensamento computacional · Aula 4</span></header>
+<main>
+  <div class="grid">
+    <section class="col card pedido">
+      <h2>O pedido</h2>
+      <p>A lanchonete quer saber o total de cada pedido.</p>
+      <div class="chips"><span>Hambúrguer R$ 12</span><span>Refrigerante R$ 5</span></div>
+      <h3>Seu fluxograma deve</h3>
+      <ol>
+        <li>Guardar os preços em variáveis.</li>
+        <li>Ler quantos hambúrgueres e refrigerantes o cliente quer.</li>
+        <li>Calcular o total de cada item e o total do pedido.</li>
+        <li>Mostrar o total.</li>
+      </ol>
+      <h3>Como montar</h3>
+      <p>Adicione blocos pelos botões acima do quadro e arraste para mudar de lugar.</p>
+      <p>Para ligar, puxe a bolinha de um bloco até o próximo.</p>
+      <p>Clique num bloco para escrever nele.</p>
+      <h3>Nomes sugeridos</h3>
+      <p><code>preco_hamburguer</code>, <code>qtd_refri</code>, <code>total_pedido</code></p>
+      <h3>Depois</h3>
+      <p>Execute bloco a bloco e use Verificar para testar com 3 pedidos.</p>
+    </section>
+    <div>
+      <div class="tools" id="tools">
+        <button data-add="inicio"><span class="ico i-inicio"></span>Início ou fim</button>
+        <button data-add="entrada"><span class="ico i-entrada"></span>Entrada</button>
+        <button data-add="processo"><span class="ico i-processo"></span>Processo</button>
+        <button data-add="decisao"><span class="ico i-decisao"></span>Decisão</button>
+        <button data-add="saida"><span class="ico i-saida"></span>Saída</button>
+      </div>
+      <div id="wrap"><div id="cv"><svg id="ln"></svg><div id="blocks"></div></div></div>
+    </div>
+    <aside class="col">
+      <div class="row" style="margin:0">
+        <button id="bUndo">Desfazer</button>
+        <button id="bClear">Limpar</button>
+        <button id="bSol">Ver uma solução</button>
+      </div>
+      <section class="card" id="edit"></section>
+      <section class="card">
+        <h2>Executar</h2>
+        <p class="hint">Você informa as quantidades e acompanha cada bloco.</p>
+        <div class="row">
+          <button class="pri" id="bRun">Executar</button>
+          <button id="bStep">Passo a passo</button>
+          <button id="bReset">Recomeçar</button>
+        </div>
+        <form id="ask" hidden></form>
+        <p id="status">Pronto para executar.</p>
+        <table id="vars" hidden><tbody></tbody></table>
+        <div id="out" hidden></div>
+      </section>
+      <section class="card">
+        <h2>Verificar</h2>
+        <p class="hint">Roda 3 pedidos e confere o total. Use hamburguer e refri no nome das quantidades.</p>
+        <label class="chk"><input type="checkbox" id="extra"> <span>Desafio extra: acima de R$ 50, 10% de desconto. Use o losango de decisão.</span></label>
+        <div class="row"><button class="pri" id="bTest">Verificar</button></div>
+        <ul id="tests"></ul>
+      </section>
+      <section class="card">
+        <h2>Em linguagem natural</h2>
+        <p class="hint">O mesmo algoritmo em passos, para copiar e postar no fórum.</p>
+        <pre id="txt"></pre>
+        <div class="row"><button id="bCopy">Copiar</button></div>
+      </section>
+    </aside>
+  </div>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const cv=$('#cv'),wrap=$('#wrap'),ln=$('#ln'),bx=$('#blocks');
+const KEY='fluxo-4796-pedidos-v2';
+const NOME={inicio:'Início',fim:'Fim',entrada:'Entrada',processo:'Processo',decisao:'Decisão',saida:'Saída'};
+const PADRAO={inicio:'Início',fim:'Fim',entrada:'ler qtd_hamburguer',processo:'preco_refri = 5',decisao:'total_pedido > 50',saida:'mostrar "Total: R$ ", total_pedido'};
+const DICA={
+ inicio:'O ponto de partida. O fluxograma tem um só.',
+ fim:'Onde o algoritmo termina.',
+ entrada:'Dados que o cliente informa, separados por vírgula. Ex.: ler qtd_hamburguer, qtd_refri',
+ processo:'Um cálculo por linha, no formato variável = conta. Ex.: total_refri = qtd_refri * preco_refri',
+ decisao:'Uma pergunta de sim ou não. Ex.: total_pedido > 50. Ligue as duas saídas: Sim (esquerda) e Não (direita).',
+ saida:'O que aparece para o cliente. Texto entre aspas, separado das variáveis por vírgula. Ex.: mostrar "Total: R$ ", total_pedido'};
+const B=(id,t,x,y,txt)=>({id,t,x,y,txt:txt??PADRAO[t]});
+const START={extra:false,blocks:[B(1,'inicio',300,40),B(2,'processo',300,140,'preco_hamburguer = 12'),B(3,'fim',300,260)],links:[{from:1,to:2,k:''},{from:2,to:3,k:''}]};
+const PRECOS='preco_hamburguer = 12\npreco_refri = 5';
+const SUB='total_hamburguer = qtd_hamburguer * preco_hamburguer\ntotal_refri = qtd_refri * preco_refri';
+const SOMA='total_pedido = total_hamburguer + total_refri';
+const SOL1={blocks:[B(1,'inicio',300,30),B(2,'processo',300,110,PRECOS),B(3,'entrada',300,240,'ler qtd_hamburguer, qtd_refri'),B(4,'processo',300,340,SUB),B(5,'processo',300,480,SOMA),B(6,'saida',300,580),B(7,'fim',300,690)],
+ links:[[1,2],[2,3],[3,4],[4,5],[5,6],[6,7]].map(([a,b])=>({from:a,to:b,k:''}))};
+const SOL2={blocks:[...SOL1.blocks.slice(0,5),B(8,'decisao',300,580,'total_pedido > 50'),B(9,'processo',140,730,'total_pedido = total_pedido * 0.9'),B(6,'saida',330,850),B(7,'fim',330,960)],
+ links:[[1,2],[2,3],[3,4],[4,5],[5,8],[9,6],[6,7]].map(([a,b])=>({from:a,to:b,k:''})).concat([{from:8,to:9,k:'sim'},{from:8,to:6,k:'nao'}])};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const ID=/^[A-Za-zÀ-ÿ_][\wÀ-ÿ]*$/;
+const fmt=v=>typeof v==='number'?(Number.isInteger(v)?String(v):(Math.round(v*100)/100).toFixed(2).replace('.',',')):typeof v==='boolean'?(v?'verdadeiro':'falso'):String(v);
+const money=v=>'R$ '+v.toFixed(2).replace('.',',');
+const short=s=>{s=s.replace(/\s+/g,' ').trim();return s.length>32?s.slice(0,30)+'…':s};
+
+let S=clone(START),sel=null,hist=[],nid=10,drag=null,run=null,errId=null,timer=null,auto=false;
+const byId=id=>S.blocks.find(b=>b.id===id);
+const next=(b,k='')=>{const L=S.links.find(L=>L.from===b.id&&L.k===k);return L?L.to:null};
+
+/* ---------- expressions ---------- */
+class Undef extends Error{constructor(n){super(`A variável ${n} ainda não tem valor neste ponto do fluxograma.`);this.undef=true}}
+function lex(src){
+  const s=src.replace(/(\d),(\d)/g,'$1.$2'),t=[];
+  const re=/\s*(?:(\d+(?:\.\d+)?)|"([^"]*)"|'([^']*)'|“([^”]*)”|([A-Za-zÀ-ÿ_][\wÀ-ÿ]*)|(>=|<=|==|!=|<>|[≥≤≠×÷+\-*\/()<>=,%]))/y;
+  const W={e:'e',and:'e',ou:'ou',or:'ou',nao:'nao',not:'nao'};
+  while(re.lastIndex<s.length){
+    const at=re.lastIndex;
+    if(!s.slice(at).trim())break;
+    const m=re.exec(s);
+    if(!m)throw new Error(`Não entendi o trecho "${s.slice(at).trim().slice(0,16)}".`);
+    if(m[1])t.push({k:'n',v:+m[1]});
+    else if(m[2]!=null||m[3]!=null||m[4]!=null)t.push({k:'s',v:m[2]??m[3]??m[4]});
+    else if(m[5]){const w=norm(m[5]);if(W[w])t.push({k:'o',v:W[w]});else if(w==='verdadeiro'||w==='falso')t.push({k:'b',v:w==='verdadeiro'});else t.push({k:'id',v:m[5]})}
+    else t.push({k:'o',v:m[6]});
+  }
+  return t;
+}
+function calc(src,vars,list){
+  const t=lex(src);let p=0;
+  const is=v=>t[p]&&t[p].k==='o'&&t[p].v===v,eat=v=>is(v)?(p++,true):false;
+  const num=v=>{if(typeof v!=='number')throw new Error(`"${fmt(v)}" não é um número.`);return v};
+  const bool=v=>{if(typeof v!=='boolean')throw new Error('Use uma comparação, como total_pedido > 50.');return v};
+  const r9=x=>Math.round(x*1e9)/1e9;
+  const prim=()=>{const k=t[p];if(!k)throw new Error('A conta terminou no meio.');p++;
+    if(k.k==='n'||k.k==='s'||k.k==='b')return k.v;
+    if(k.k==='id'){const n=norm(k.v);if(!(n in vars))throw new Undef(k.v);return vars[n]}
+    if(k.v==='('){const v=or();if(!eat(')'))throw new Error('Falta fechar o parêntese.');return v}
+    throw new Error(`Não esperava "${k.v}" aqui.`)};
+  const un=()=>eat('-')?-num(un()):eat('+')?num(un()):prim();
+  const mul=()=>{let l=un();while(['*','/','×','÷','%'].some(is)){const o=t[p++].v,r=un();
+    if(o==='*'||o==='×')l=r9(num(l)*num(r));else if(o==='%')l=num(l)%num(r);else{if(num(r)===0)throw new Error('Divisão por zero.');l=r9(num(l)/r)}}return l};
+  const add=()=>{let l=mul();while(is('+')||is('-')){const o=t[p++].v,r=mul();
+    l=o==='+'?(typeof l==='string'||typeof r==='string'?fmt(l)+fmt(r):r9(num(l)+num(r))):r9(num(l)-num(r))}return l};
+  const cmp=()=>{const l=add();for(const o of['>=','<=','==','!=','<>','≥','≤','≠','>','<','='])if(is(o)){p++;const r=add();
+    switch(o){case'>':return num(l)>num(r);case'<':return num(l)<num(r);case'>=':case'≥':return num(l)>=num(r);case'<=':case'≤':return num(l)<=num(r);
+      case'=':case'==':return l===r;default:return l!==r}}return l};
+  const not=()=>eat('nao')?!bool(not()):cmp();
+  const and=()=>{let l=not();while(eat('e')){const r=not();l=bool(l)&&bool(r)}return l};
+  const or=()=>{let l=and();while(eat('ou')){const r=and();l=bool(l)||bool(r)}return l};
+  if(!t.length)throw new Error('O bloco está vazio.');
+  const out=[];
+  do out.push(or());while(list&&eat(','));
+  if(p<t.length)throw new Error(`Não entendi a partir de "${t[p].v}".`);
+  return list?out:out[0];
+}
+const ENT=/^(ler|leia|lê|receber|receba|pedir|peça|perguntar|pergunte|entrada|informar|informe|digitar|digite)(?=[\s:]|$)\s*:?\s*/i;
+const SAI=/^(mostrar|mostre|exibir|exiba|escrever|escreva|imprimir|imprima|saída|saida|informar|informe)(?=[\s:]|$)\s*:?\s*/i;
+function names(txt){
+  const s=txt.trim().replace(ENT,'');
+  const n=s.split(/\s*[,\n]\s*|\s+e\s+/).map(x=>x.trim()).filter(Boolean);
+  if(!n.length||!n.every(x=>ID.test(x)))throw new Error('Na entrada, escreva os nomes das variáveis separados por vírgula, sem espaço no nome. Ex.: ler qtd_hamburguer, qtd_refri');
+  return n;
+}
+function assign(line,vars,show){
+  const m=line.match(/^\s*(?:(?:calcular|calcule|definir|defina|guardar|guarde|armazenar|armazene|fazer|faça)\s+)?([A-Za-zÀ-ÿ_][\wÀ-ÿ]*)\s*(?:<-|←|:=|=(?!=))\s*(.+)$/i);
+  if(!m)throw new Error(`Escreva cada cálculo como variável = conta. Ex.: total_refri = qtd_refri * 5`);
+  const v=calc(m[2],vars);
+  vars[norm(m[1])]=v;show[norm(m[1])]=m[1];
+}
+function saida(txt,vars){
+  const s=txt.trim().replace(SAI,'');
+  if(!s)throw new Error('Escreva o que mostrar. Ex.: mostrar total_pedido');
+  try{const vs=calc(s,vars,true);return{text:vs.map(fmt).join(''),nums:vs.filter(v=>typeof v==='number')}}
+  catch(e){
+    if(/["'“]/.test(s))throw e;
+    const nums=[];let hit=false;
+    const text=s.replace(/[A-Za-zÀ-ÿ_][\wÀ-ÿ]*/g,w=>{const n=norm(w);if(n in vars){hit=true;if(typeof vars[n]==='number')nums.push(vars[n]);return fmt(vars[n])}return w});
+    if(!hit)throw e;
+    return{text,nums};
+  }
+}
+const cond=txt=>txt.trim().replace(/^se\s+/i,'').replace(/\s*(então|entao)?\s*\?*\s*$/i,'');
+
+/* ---------- execution ---------- */
+function check(){
+  const ini=S.blocks.filter(b=>b.t==='inicio');
+  if(!ini.length)return{msg:'Falta o bloco Início.'};
+  if(ini.length>1)return{id:ini[1].id,msg:'Só pode haver um Início.'};
+  if(!S.blocks.some(b=>b.t==='fim'))return{msg:'Falta o bloco Fim.'};
+  for(const b of S.blocks){
+    if(b.t==='fim')continue;
+    if(b.t==='decisao'){if(next(b,'sim')==null||next(b,'nao')==null)return{id:b.id,msg:`A decisão "${short(b.txt)}" precisa de duas setas: Sim e Não.`}}
+    else if(next(b)==null)return{id:b.id,msg:`O bloco "${short(b.txt)}" não tem seta saindo dele.`};
+  }
+  return null;
+}
+const fresh=()=>({cur:S.blocks.find(b=>b.t==='inicio').id,vars:{},show:{},out:[],nums:[],steps:0,given:{},waiting:null,done:false,read:new Set()});
+function step(st,read){
+  if(st.done)return;
+  const b=byId(st.cur);
+  if(++st.steps>1000)throw{id:b.id,msg:'O fluxograma não chega ao Fim: passou de 1000 passos. Confira se alguma seta volta para trás sem parar.'};
+  try{
+    switch(b.t){
+      case'inicio':st.cur=next(b);break;
+      case'fim':st.done=true;break;
+      case'processo':b.txt.split('\n').filter(l=>l.trim()).forEach(l=>assign(l,st.vars,st.show));st.cur=next(b);break;
+      case'entrada':{const n=names(b.txt),v=read(n,st);if(v==null){st.waiting=n;return}
+        n.forEach((x,i)=>{st.vars[norm(x)]=v[i];st.show[norm(x)]=x});st.given={};st.waiting=null;st.cur=next(b);break}
+      case'saida':{const r=saida(b.txt,st.vars);st.out.push(r.text);st.nums.push(...r.nums);st.cur=next(b);break}
+      case'decisao':{const v=calc(cond(b.txt),st.vars);if(typeof v!=='boolean')throw new Error('A decisão precisa ser uma pergunta de sim ou não, com uma comparação. Ex.: total_pedido > 50');
+        st.cur=next(b,v?'sim':'nao');break}
+    }
+  }catch(e){throw e.msg?e:{id:b.id,msg:e.message}}
+}
+const manual=(n,st)=>n.every(x=>norm(x) in st.given)?n.map(x=>st.given[norm(x)]):null;
+
+function startRun(){
+  stop();errId=null;
+  const c=check();
+  if(c){fail(c);return false}
+  run=fresh();return true;
+}
+function stop(){clearTimeout(timer);auto=false}
+function fail(e){errId=e.id??null;run&&(run.done=true);stop();render();status(e.msg,'bad')}
+function status(m,c){const s=$('#status');s.textContent=m;s.className=c||''}
+function doStep(){
+  if(!run||run.done){if(!startRun())return}
+  if(run.waiting){askFocus();return}
+  try{step(run,manual)}catch(e){fail(e);showRun();return}
+  render();showRun();
+  if(auto&&!run.done&&!run.waiting){const d=matchMedia('(prefers-reduced-motion: reduce)').matches?60:450;timer=setTimeout(doStep,d)}
+}
+function showRun(){
+  const tb=$('#vars tbody'),keys=run?Object.keys(run.vars):[];
+  $('#vars').hidden=!keys.length;
+  tb.innerHTML=keys.map(k=>`<tr><td>${esc(run.show[k])}</td><td>${esc(fmt(run.vars[k]))}</td></tr>`).join('');
+  const o=$('#out');o.hidden=!(run&&run.out.length);o.textContent=run?run.out.join('\n'):'';
+  const a=$('#ask');
+  if(run&&run.waiting){
+    a.hidden=false;
+    a.innerHTML=run.waiting.map((n,i)=>`<label for="ask${i}">${esc(n)}</label><input id="ask${i}" inputmode="decimal" autocomplete="off">`).join('')+`<div class="row"><button class="pri" type="submit">Continuar</button></div>`;
+    status('A entrada pede valores. Digite e continue.');askFocus();
+  }else{a.hidden=true;a.innerHTML=''}
+  if(run&&run.done&&!errId)status('Chegou ao Fim.','good');
+  else if(run&&!run.waiting&&!run.done&&!errId)status(`Próximo bloco: ${short(byId(run.cur).txt)}`);
+}
+const askFocus=()=>setTimeout(()=>$('#ask input')?.focus(),0);
+$('#ask').addEventListener('submit',e=>{
+  e.preventDefault();
+  const vals=run.waiting.map((n,i)=>$('#ask'+i).value.trim().replace(',','.'));
+  if(vals.some(v=>v===''||isNaN(+v))){status('Digite um número em cada campo.','bad');return}
+  run.waiting.forEach((n,i)=>run.given[norm(n)]=+vals[i]);
+  const w=run.waiting;run.waiting=null;
+  try{step(run,manual)}catch(x){fail(x);showRun();return}
+  render();showRun();
+  if(auto&&!run.done)timer=setTimeout(doStep,300);
+  void w;
+});
+$('#bRun').onclick=()=>{if(run&&run.done)run=null;auto=true;doStep()};
+$('#bStep').onclick=()=>{auto=false;clearTimeout(timer);if(run&&run.done)run=null;doStep()};
+$('#bReset').onclick=()=>{resetRun();status('Pronto para executar.')};
+function resetRun(){stop();run=null;errId=null;$('#ask').hidden=true;$('#vars').hidden=true;$('#out').hidden=true;render()}
+
+/* ---------- tests ---------- */
+const item=n=>{const w=norm(n);if(/ham|burg|lanche|sanduiche/.test(w))return'h';if(/ref|bebida|soda|suco|coca/.test(w))return'r';return null};
+const pl=(n,a,b)=>`${n} ${n===1?a:b}`;
+function caso(c){
+  const tot=12*c.h+5*c.r,exp=S.extra&&tot>50?Math.round(tot*90)/100:tot;
+  const desc=`${pl(c.h,'hambúrguer','hambúrgueres')} e ${pl(c.r,'refrigerante','refrigerantes')}`;
+  const st=fresh();
+  const read=n=>n.map(x=>{const w=norm(x);
+    if(/prec|valor|custo/.test(w))throw new Error(`A entrada pede "${x}", mas o cliente só informa quantidades. Guarde os preços num bloco de processo.`);
+    const it=item(x);if(!it)throw new Error(`O teste não sabe o que é "${x}". Use hamburguer ou refri no nome da variável.`);
+    st.read.add(it);return c[it]});
+  try{while(!st.done)step(st,read)}catch(e){return{desc,ok:false,msg:e.msg,id:e.id}}
+  if(st.nums.some(v=>Math.abs(v-exp)<0.005))return{desc,ok:true,msg:`Total ${money(exp)}`};
+  const falta=['h','r'].filter(i=>!st.read.has(i)).map(i=>({h:'hambúrguer',r:'refrigerante'}[i]));
+  let msg=`Esperado ${money(exp)}; o fluxograma mostrou "${st.out.join(' / ')}".`;
+  if(!st.out.length)msg=`Esperado ${money(exp)}, mas o fluxograma não mostra nada. Falta uma saída com o total.`;
+  else if(falta.length)msg+=` Ele não lê a quantidade de ${falta.join(' e ')}.`;
+  return{desc,ok:false,msg};
+}
+$('#bTest').onclick=()=>{
+  resetRun();
+  const ul=$('#tests'),c=check();
+  if(c){fail(c);ul.innerHTML=`<li class="bad"><b>Antes de testar</b>${esc(c.msg)}</li>`;return}
+  const casos=S.extra?[{h:2,r:1},{h:4,r:2},{h:3,r:3}]:[{h:2,r:1},{h:0,r:3},{h:3,r:2}];
+  const rs=casos.map(caso),n=rs.filter(r=>r.ok).length;
+  const e=rs.find(r=>r.id);errId=e?e.id:null;render();
+  ul.innerHTML=rs.map(r=>`<li><b class="${r.ok?'good':'bad'}">${r.ok?'✓ Certo':'✕ Errado'}: ${esc(r.desc)}</b>${esc(r.msg)}</li>`).join('')
+    +`<li><b class="${n===3?'good':''}">${n===3?'Os 3 pedidos deram o total certo.':`${n} de 3 pedidos certos.`}</b>${n===3&&!S.extra?'Que tal o desafio extra, com o desconto?':''}</li>`;
+};
+
+/* ---------- drawing ---------- */
+function ports(b){
+  const i=b.t==='inicio'?'':'<span class="port p-in" data-in="1" title="Chegada da seta"></span>';
+  if(b.t==='fim')return i;
+  if(b.t==='decisao')return i+'<span class="port p-sim" data-k="sim">Sim</span><span class="port p-nao" data-k="nao">Não</span>';
+  return i+'<span class="port" data-k=""></span>';
+}
+function render(){
+  bx.innerHTML=S.blocks.map(b=>`<div class="b t-${b.t}${sel&&sel.b===b.id?' sel':''}${run&&!run.done&&run.cur===b.id?' cur':''}${errId===b.id?' err':''}" data-id="${b.id}" style="left:${b.x}px;top:${b.y}px">${b.t==='decisao'?'<svg class="dia" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="50,1 99,50 50,99 1,50"/></svg>':''}<div class="tx">${esc(b.txt)}</div>${ports(b)}</div>`).join('');
+  links();
+}
+function rect(el){const r=el.getBoundingClientRect(),c=cv.getBoundingClientRect();return{l:r.left-c.left,t:r.top-c.top,w:r.width,h:r.height}}
+function curve(x1,y1,x2,y2,k){
+  const d=Math.max(36,Math.abs(y2-y1)/2);
+  let a=[x1,y1+d],b=[x2,y2-d];
+  if(k==='sim')a=[x1-70,y1];if(k==='nao')a=[x1+70,y1];
+  if(y2<y1+10){const s=(x2<=x1?-1:1)*0+220;a=k?a:[x1+s,y1+60];b=[x2+s,y2-60]}
+  return`M${x1},${y1} C${a[0]},${a[1]} ${b[0]},${b[1]} ${x2},${y2}`;
+}
+let tmp='';
+function links(){
+  const els={};bx.querySelectorAll('.b').forEach(e=>els[e.dataset.id]=e);
+  const ps=S.links.map((L,i)=>{
+    const a=els[L.from],b=els[L.to];if(!a||!b)return'';
+    const p=a.querySelector(`.port[data-k="${L.k}"]`);if(!p)return'';
+    const pr=rect(p),br=rect(b),x1=pr.l+pr.w/2,y1=pr.t+pr.h/2,x2=br.l+br.w/2,y2=br.t-13,d=curve(x1,y1,x2,y2,L.k);
+    return`<g data-l="${i}" class="${sel&&sel.l===i?'sel':''}"><path class="hit" d="${d}"/><path class="ln" d="${d}" marker-end="url(#ah)"/></g>`;
+  }).join('');
+  ln.innerHTML=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="ah" d="M0,0L10,5L0,10z"/></marker></defs>${ps}${tmp}`;
+}
+function editor(){
+  const e=$('#edit');
+  if(sel&&sel.b){
+    const b=byId(sel.b),fixo=b.t==='inicio'||b.t==='fim';
+    e.innerHTML=`<h2>${NOME[b.t]}</h2><p class="hint">${esc(DICA[b.t])}</p>${fixo?'':`<textarea id="ed" spellcheck="false" aria-label="Texto do bloco">${esc(b.txt)}</textarea>`}<div class="row"><button class="del" id="bDel">Apagar bloco</button></div>`;
+    const t=$('#ed');
+    if(t){t.onfocus=()=>push();t.oninput=()=>{b.txt=t.value;const el=bx.querySelector(`[data-id="${b.id}"] .tx`);el.textContent=b.txt;links();save();resetRunSoft();text()}}
+  }else if(sel&&sel.l!=null){
+    e.innerHTML=`<h2>Seta</h2><p class="hint">Para trocar o destino, puxe de novo a bolinha do bloco de origem até outro bloco.</p><div class="row"><button class="del" id="bDel">Apagar seta</button></div>`;
+  }else{
+    e.innerHTML=`<h2>Editar</h2><p class="hint">Clique num bloco para escrever o texto dele. Puxe a bolinha de um bloco até outro para criar a seta. Apagar: selecione e use o botão ou a tecla Delete.</p>`;
+  }
+  const d=$('#bDel');if(d)d.onclick=del;
+}
+function resetRunSoft(){if(run){stop();run=null;errId=null;$('#ask').hidden=true;$('#vars').hidden=true;$('#out').hidden=true;status('O fluxograma mudou. Execute de novo.')}}
+function select(s){sel=s;render();editor()}
+function push(){hist.push(JSON.stringify(S));if(hist.length>80)hist.shift()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function changed(){save();resetRunSoft();errId=null;render();editor();text();$('#extra').checked=!!S.extra}
+function del(){
+  if(!sel)return;push();
+  if(sel.b){S.links=S.links.filter(L=>L.from!==sel.b&&L.to!==sel.b);S.blocks=S.blocks.filter(b=>b.id!==sel.b)}
+  else S.links.splice(sel.l,1);
+  sel=null;changed();
+}
+function add(t){
+  if(t==='inicio'&&S.blocks.some(b=>b.t==='inicio'))t='fim';
+  push();
+  const id=nid++,x=Math.round(wrap.scrollLeft+wrap.clientWidth/2+(Math.random()-.5)*80),y=Math.round(wrap.scrollTop+wrap.clientHeight/2-40+(Math.random()-.5)*60);
+  S.blocks.push(B(id,t,x,y));sel={b:id};changed();
+  setTimeout(()=>{const e=$('#ed');if(e){e.focus();e.select()}},0);
+}
+document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>add(b.dataset.add));
+$('#bUndo').onclick=()=>{if(!hist.length)return;S=JSON.parse(hist.pop());sel=null;changed()};
+$('#bClear').onclick=()=>{push();S={extra:S.extra,blocks:[B(1,'inicio',300,40),B(2,'fim',300,300)],links:[]};nid=10;sel=null;changed();status('Fluxograma limpo. Desfazer traz o anterior de volta.')};
+$('#bSol').onclick=()=>{push();S={...clone(S.extra?SOL2:SOL1),extra:S.extra};sel=null;changed();wrap.scrollTo({left:0,top:0});status('Esta é uma solução possível. Desfazer volta ao seu fluxograma.')};
+$('#extra').onchange=e=>{S.extra=e.target.checked;save();$('#tests').innerHTML=''};
+
+/* pointer: move blocks, draw links */
+const pos=e=>{const c=cv.getBoundingClientRect();return[e.clientX-c.left,e.clientY-c.top]};
+cv.addEventListener('pointerdown',e=>{
+  const port=e.target.closest('.port'),el=e.target.closest('.b'),g=e.target.closest('g[data-l]');
+  if(port&&el&&port.dataset.in){e.preventDefault();const r=rect(port);drag={m:'link',rev:true,to:+el.dataset.id,x1:r.l+r.w/2,y1:r.t+r.h/2};cv.setPointerCapture(e.pointerId);return}
+  if(port&&el){e.preventDefault();const r=rect(port);drag={m:'link',from:+el.dataset.id,k:port.dataset.k,x1:r.l+r.w/2,y1:r.t+r.h/2};cv.setPointerCapture(e.pointerId);return}
+  if(el){const b=byId(+el.dataset.id);if(!(sel&&sel.b===b.id))select({b:b.id});drag={m:'move',b,ox:b.x,oy:b.y,sx:e.clientX,sy:e.clientY,moved:false};cv.setPointerCapture(e.pointerId);return}
+  if(g){select({l:+g.dataset.l});return}
+  if(sel)select(null);
+});
+cv.addEventListener('pointermove',e=>{
+  if(!drag)return;
+  if(drag.m==='link'){const[x,y]=pos(e);tmp=`<path class="tmp" d="M${drag.x1},${drag.y1} L${x},${y}"/>`;links();return}
+  const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;
+  if(!drag.moved&&Math.hypot(dx,dy)<4)return;
+  if(!drag.moved){drag.moved=true;push()}
+  drag.b.x=Math.max(90,Math.min(1210,Math.round(drag.ox+dx)));drag.b.y=Math.max(4,Math.min(1020,Math.round(drag.oy+dy)));
+  const el=bx.querySelector(`[data-id="${drag.b.id}"]`);el.style.left=drag.b.x+'px';el.style.top=drag.b.y+'px';links();
+});
+const up=e=>{
+  if(!drag)return;
+  const d=drag;drag=null;
+  if(d.m==='link'){
+    tmp='';
+    const t=document.elementFromPoint(e.clientX,e.clientY)?.closest('.b');
+    if(d.rev){
+      const from=t?+t.dataset.id:null,fb=from!=null?byId(from):null;
+      if(fb&&from!==d.to&&fb.t!=='fim'){
+        const k=fb.t==='decisao'?(next(fb,'sim')==null?'sim':'nao'):'';
+        push();S.links=S.links.filter(L=>!(L.from===from&&L.k===k));S.links.push({from,to:d.to,k});changed();
+      }else links();
+      return;
+    }
+    const to=t?+t.dataset.id:null;
+    if(to!=null&&to!==d.from&&byId(to).t!=='inicio'){push();S.links=S.links.filter(L=>!(L.from===d.from&&L.k===d.k));S.links.push({from:d.from,to,k:d.k});changed()}
+    else links();
+    return;
+  }
+  if(d.moved){save();text()}
+};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+addEventListener('keydown',e=>{
+  const typing=/^(TEXTAREA|INPUT)$/.test(document.activeElement?.tagName);
+  if((e.key==='Delete'||e.key==='Backspace')&&!typing&&sel){e.preventDefault();del()}
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!typing){e.preventDefault();$('#bUndo').click()}
+});
+
+/* natural language */
+let plain='';
+function text(){
+  const ini=S.blocks.find(b=>b.t==='inicio');
+  if(!ini){plain='Falta o bloco Início.';$('#txt').textContent=plain;return}
+  const order=[],seen=new Set();
+  const visit=id=>{if(id==null||seen.has(id))return;seen.add(id);order.push(id);const b=byId(id);if(b.t==='decisao'){visit(next(b,'sim'));visit(next(b,'nao'))}else if(b.t!=='fim')visit(next(b))};
+  visit(ini.id);
+  const n=id=>order.indexOf(id)+1;
+  const L=order.map((id,i)=>{
+    const b=byId(id);let s;
+    switch(b.t){
+      case'inicio':s='Início.';break;
+      case'fim':s='Fim.';break;
+      case'entrada':{let v;try{v=names(b.txt).join(', ')}catch(e){v=b.txt}s=`Ler ${v}.`;break}
+      case'processo':s=`Calcular ${b.txt.split('\n').map(x=>x.trim()).filter(Boolean).join('; ')}.`;break;
+      case'saida':s=`Mostrar ${b.txt.trim().replace(SAI,'')}.`;break;
+      case'decisao':{const a=next(b,'sim'),c=next(b,'nao');s=`Se ${cond(b.txt)}, ir para o passo ${a!=null?n(a):'?'}; senão, ir para o passo ${c!=null?n(c):'?'}.`}
+    }
+    if(b.t!=='fim'&&b.t!=='decisao'){const x=next(b);if(x==null)s+=' (falta a seta para o próximo passo)';else if(x!==order[i+1])s+=` Ir para o passo ${n(x)}.`}
+    return`${i+1}. ${s}`;
+  });
+  const fora=S.blocks.length-order.length;
+  if(fora)L.push(`(${pl(fora,'bloco não está ligado','blocos não estão ligados')} ao caminho que sai do Início.)`);
+  plain=L.join('\n');$('#txt').textContent=plain;
+}
+$('#bCopy').onclick=e=>{const b=e.currentTarget;navigator.clipboard.writeText(plain).then(()=>{b.textContent='Copiado';setTimeout(()=>b.textContent='Copiar',1500)},()=>{b.textContent='Selecione e copie';setTimeout(()=>b.textContent='Copiar',2000)})};
+
+/* boot */
+function start(d){
+  let s=d&&d.blocks?d:null;
+  if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  S=s&&Array.isArray(s.blocks)?s:clone(START);
+  nid=Math.max(10,...S.blocks.map(b=>b.id+1));
+  changed();
+  addEventListener('resize',links);
+  document.fonts?.ready.then(links);
+}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
