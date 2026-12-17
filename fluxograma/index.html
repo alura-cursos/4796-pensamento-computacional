@@ -4,6 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fluxograma do pedido</title>
+<script>
+/* Light gate: on GitHub Pages, only open when coming from the course link (?de=alura); remember it on this browser. */
+(function(){
+  if(location.hostname!=='alura-cursos.github.io')return;
+  var k='fluxo-4796-liberado';
+  try{
+    if(new URLSearchParams(location.search).get('de')==='alura'){localStorage.setItem(k,'1');return}
+    if(localStorage.getItem(k)==='1')return;
+  }catch(e){return}
+  location.replace('bloqueado.html');
+})();
+</script>
 <meta name="claude:search" content="Editor de fluxograma no navegador para o desafio de calcular o total de um pedido de lanchonete. A pessoa arrasta blocos de início, entrada, processo, decisão em losango, saída e fim, liga com setas, executa passo a passo vendo as variáveis e verifica a solução com pedidos de teste. Cabeçalho fino, três colunas: o enunciado à esquerda, a área quadriculada para desenhar no meio e as ações à direita.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Encode+Sans:wght@600;700&family=Roboto+Flex:opsz,wght@8..144,400;8..144,500;8..144,700&display=swap" rel="stylesheet">
