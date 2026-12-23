@@ -109,111 +109,6 @@ main{flex:1 0 auto;position:relative;display:flex;flex-direction:column}
 .bal .cord{display:block;width:calc(var(--d)*.3);height:calc(var(--d)*.3);margin:calc(var(--d)*-.2) 0 0 calc(var(--d)*.12);fill:var(--c)}
 @keyframes flutua{50%{transform:translateY(-1.125rem) rotate(2.5deg)}}
 
-/* by hand */
-.mesa{display:grid;grid-template-columns:1fr;gap:1.625rem;align-items:start;padding-left:8.625rem}
-.mesa.com{grid-template-columns:1.5fr 1fr}
-.carta{background:#fff;border:1.5px solid var(--preto);padding:1.5rem 1.75rem;display:grid;gap:1.25rem;justify-items:start}
-.carta .msg{font:300 2rem/1.25 var(--tit);min-height:5rem}
-.tipos{display:flex;gap:0.625rem;flex-wrap:wrap}
-.tipos button{display:flex;align-items:center;gap:0.625rem;min-height:3.625rem;border-color:var(--c);color:var(--preto);font-size:1.1875rem;border-width:2px}
-.tipos button .ic{color:var(--c)}
-.tipos button:hover{background:var(--neve)}
-.tipos button[aria-pressed=true]{background:var(--c);color:var(--t)}
-.tipos button[aria-pressed=true] .ic{color:var(--t)}
-.carta .pri{min-width:15rem;min-height:3.375rem}
-.mesa.com .tipos{flex-wrap:nowrap;gap:.5rem}.mesa.com .tipos button{padding:.4rem .65rem;gap:.45rem}
-.fila h3{font-size:1.25rem;font-weight:300;display:flex;align-items:baseline;gap:0.625rem}
-.fila h3 b{font-size:4.5rem;line-height:1;font-weight:300;font-variant-numeric:tabular-nums;color:var(--azul)}
-.fila .pontos{min-height:10.625rem;align-content:flex-start;margin-top:0.75rem}
-.pular{font-size:1rem;min-height:2.625rem;margin-top:0.75rem}
-
-/* a dot is always the same thing: ring = message not read yet; shape and color = kind of request */
-.pontos{display:flex;flex-wrap:wrap;gap:0.375rem}
-.pontos i{width:0.8125rem;height:0.8125rem;border-radius:50%;border:2px solid var(--azul)}
-.pontos i.a,.pontos i.p,.pontos i.u{background:var(--c);border:0}
-.pontos i.p{border-radius:0}
-.pontos i.u{border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)}
-.pontos i.h{border-radius:0;border-color:var(--preto);transform:rotate(45deg) scale(.8)}
-.pontos.brota i{animation:brota .4s both cubic-bezier(.3,1.6,.6,1)}
-@keyframes brota{from{scale:0}}
-.legenda{display:flex;flex-wrap:wrap;gap:0.5rem 1.625rem;font-size:1.125rem}
-.legenda span{display:flex;align-items:center;gap:0.5625rem}
-.recuo{padding-left:8.625rem;display:grid;gap:1.25rem}
-
-/* cut */
-.cartas{display:flex;flex-direction:column;align-items:flex-start}
-.papel{background:#fff;border:1.5px solid var(--preto);padding:1.125rem 1.625rem;font:300 clamp(1.4375rem,2.7vw,2.125rem)/1.75 var(--tit)}
-.papel.a,.papel.p,.papel.u{background:var(--c);color:var(--t);border-color:var(--c);line-height:1.3;padding:0.75rem 1.5rem;display:flex;align-items:center;gap:1rem;font-weight:400;font-size:clamp(1.25rem,2.2vw,1.6875rem)}
-.cartas .papel+.papel{margin-top:0.875rem}
-.papel:nth-child(2){margin-left:1.75rem}
-.papel:nth-child(3){margin-left:0.625rem}
-.corte{min-height:3.375rem;width:2.875rem;padding:0;border:0;background:none;color:var(--azul);vertical-align:middle;position:relative;font-size:1.25rem}
-.corte::before{content:'';position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed var(--azul)}
-.corte span{position:relative;background:var(--lilas1);border-radius:50%;display:inline-grid;place-items:center;width:2.375rem;height:2.375rem}
-.corte:hover span{background:var(--azul);color:#fff;transform:scale(1.12) rotate(-12deg)}
-
-/* patterns */
-.solto{display:grid;grid-template-columns:repeat(5,1fr);gap:0.625rem}
-.item{text-align:left;font-size:1.125rem;min-height:4rem;border:1.5px solid var(--preto);color:var(--preto);padding:0.5rem 0.875rem;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
-.item:hover{background:var(--lilas1)}
-.sel{outline:0.3125rem solid var(--lilas);outline-offset:0}
-.arr{z-index:20;position:relative;cursor:grabbing;outline:0.3125rem solid var(--lilas);pointer-events:none;rotate:-3deg}
-.bandejas{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;flex:0 0 auto}
-.bandeja{border:2px dashed #868998;padding:0.875rem;min-height:10.75rem;display:flex;flex-direction:column;gap:0.4375rem;cursor:pointer}
-.bandeja h3{font-size:1.375rem;font-weight:400;display:flex;justify-content:space-between;align-items:center;gap:0.5rem;color:var(--mudo)}
-.bandeja h3 span{display:flex;align-items:center;gap:0.625rem}
-.bandeja.nome{border:2px solid var(--c);background:var(--c)}
-.bandeja.nome h3{color:var(--t);font-weight:600}
-.bandeja.nome h3 b{font-size:1.875rem;font-weight:300}
-.bandeja .item{min-height:2.125rem;font-size:1rem;padding:0.25rem 0.625rem;border-width:1px;border-color:var(--linha);cursor:default;background:#fff}
-
-/* abstraction */
-.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;align-items:start}
-.recado{background:#fff;border:1.5px solid var(--preto);padding:1rem;display:flex;flex-wrap:wrap;gap:0.5rem;align-content:flex-start}
-.recado.espera{border-color:var(--linha)}
-.recado.espera .pal{color:var(--mudo);border-color:transparent;background:var(--neve)}
-.recado h3{flex:1 0 100%;font-size:1.25rem;font-weight:400}
-.pal{min-height:2.625rem;padding:0.3125rem 0.75rem;font-size:1.125rem;border:1.5px solid #868998;color:var(--preto);text-align:left;background:#fff;display:inline-flex;align-items:center}
-button.pal:hover{background:var(--lilas1);border-color:var(--preto)}
-.recado .pal.fora{opacity:.3;pointer-events:none;transition:opacity .2s}
-.recado .pal.vale{background:var(--azul);border-color:var(--azul);color:#fff}
-.trio .lado{display:grid;gap:0.75rem}
-.trio.so{padding-left:8.625rem;grid-template-columns:1fr}.trio.so .lado{grid-template-columns:1.25fr 1fr;gap:1.625rem;align-items:start}.trio.so .lado+.lado{display:none}
-.trio.so .recado{padding:1.375rem;gap:0.75rem}.trio.so .pal{font-size:1.25rem;min-height:3rem}.trio.so .ficha{padding:1.375rem 1.625rem;gap:0.75rem}.trio.so .ficha span{font-size:1.25rem}
-.campo{display:flex;gap:0.5rem;align-items:center;min-height:2rem}.campo i{font-style:normal;flex:none}.campo em{font-style:normal;font-weight:700}
-.campo.vazio em{flex:1;height:1.5rem;border:2px dashed rgba(255,255,255,.7)}
-.ficha{background:var(--c);color:var(--t);padding:1rem 1.25rem;display:grid;gap:0.25rem;align-content:start}
-.ficha b{font:600 1.5625rem/1.2 var(--tit);display:flex;align-items:center;gap:0.625rem}
-.ficha span{font-size:1.125rem}
-
-/* algorithm */
-.oficina{display:grid;grid-template-columns:1fr 1.15fr;gap:1.75rem;align-items:start}
-.oficina h3{font-size:1.25rem;font-weight:400;margin-bottom:0.5rem}
-.banco{display:grid;gap:0.5rem}
-.bloco{width:100%;text-align:left;touch-action:pan-y;user-select:none;-webkit-user-select:none;min-height:2.875rem;cursor:grab;border:1.5px solid var(--preto);color:var(--preto)}
-.bloco:hover{background:var(--lilas1)}
-.vagas{list-style:none;margin:0;padding:0.875rem 1.125rem;display:grid;gap:0.4375rem;background:#000}
-.vagas>li{display:grid;grid-template-columns:2.125rem 1fr;align-items:center;color:var(--claro);font:300 1.625rem var(--tit)}
-.vaga{min-height:2.875rem;border:1.5px dashed #868998}
-.vaga .bloco{background:var(--lilas1);border-color:var(--lilas1)}
-.liga{margin-top:0.75rem}
-.liga .pri{font-size:1.3125rem;min-height:3.5rem;padding:0.5rem 2.125rem;display:flex;align-items:center;gap:0.75rem}
-
-/* run */
-#pista{position:fixed;inset:0;background:var(--neve);z-index:10;overflow:hidden}
-.arena{position:relative;flex:1;min-height:0;width:100%;max-width:77.5rem;margin:0 auto}
-.arena canvas{position:absolute;z-index:1;inset:0;width:100%;height:100%}
-.placar{position:absolute;left:1.5rem;top:1.125rem;font-size:1.125rem;z-index:2}
-.placar b{font:300 4rem/1 var(--tit);font-variant-numeric:tabular-nums;display:block;color:var(--azul)}
-.laudo{position:absolute;z-index:4;left:50%;bottom:1.625rem;transform:translateX(-50%);width:min(51.25rem,calc(100% - 2rem));background:var(--azul);color:#fff;padding:1.125rem 1.625rem;display:flex;align-items:center;flex-wrap:wrap;gap:0.75rem 1.5rem;animation:sobe .4s both}
-.laudo .robo{width:4.75rem}.laudo .robo .cab{fill:#000}.laudo .robo .cor{fill:#010C53}.laudo .robo .fio{stroke:#fff}
-.laudo>div{flex:1 1 20rem}.laudo h2{font-size:1.6875rem;margin-bottom:0.25rem}.laudo p{font-size:1.125rem;color:#E4E9FB}
-.laudo .pri{background:#fff;color:var(--azul);border-color:#fff}
-@media(min-width:861px){.laudo.lado{left:38%;width:72%}}
-@keyframes sobe{from{opacity:0;transform:translate(-50%,1.5rem)}}
-.solta{position:absolute;bottom:-21.25rem;left:var(--x);z-index:0;pointer-events:none;animation:none}
-
-
 /* legal footer of the brand */
 .pe{background:var(--neve);border-top:1px solid var(--linha);color:var(--mudo)}
 .pe>div{max-width:72.5rem;margin:0 auto;padding:0.5rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
@@ -229,17 +124,6 @@ button.pal:hover{background:var(--lilas1);border-color:var(--preto)}
 .segue:hover .ic{animation-duration:.7s}
 @keyframes vai{50%{transform:translateX(0.375rem)}}
 
-/* end */
-.final{gap:1rem;padding-top:1.125rem}
-.fim{display:grid;grid-template-columns:1fr 1fr;gap:1.875rem 2.875rem;align-items:start}
-.fim ol{list-style:none;padding:0;margin:0;display:grid;gap:0.6875rem}
-.fim li b{display:block;font:600 1.375rem/1.25 var(--tit);color:var(--azul)}
-.prova{background:#fff;border:1.5px solid var(--preto);padding:1.25rem 1.625rem;display:grid;gap:1.125rem}
-.prova h3{font-size:1.1875rem;font-weight:400;margin-bottom:0.5rem;display:flex;align-items:baseline;gap:0.75rem}
-.prova h3 b{font-size:3.25rem;line-height:1;font-weight:300;color:var(--azul)}
-.prova .pontos i{width:0.625rem;height:0.625rem}.prova .pontos{gap:0.25rem}
-.pergunta{font:300 2rem/1.2 var(--tit);max-width:30ch}
-
 @media(max-width:860px){
 .pe>div{padding:0.5rem 0.875rem}.segue,.cheia .segue{gap:0.625rem;padding:0.5rem 1rem;font-size:1.1875rem}.segue .ic{width:1.375rem;height:1.375rem}
 .topo{padding:0.5625rem 0.875rem;gap:0.5rem 0.625rem}.topo h1{padding-left:0.625rem;font-size:1rem}.topo h1 span,.topo img.w{display:none}.topo img.s{height:1.0625rem;display:block}
@@ -254,6 +138,154 @@ button.pal:hover{background:var(--lilas1);border-color:var(--preto)}
 .bandejas{gap:0.375rem;position:sticky;bottom:0;background:var(--neve);padding:0.375rem 0;z-index:8}.bandeja{min-height:7rem;padding:0.4375rem}.bandeja h3{font-size:1rem;flex-wrap:wrap}.bandeja h3 span{gap:0.3125rem}.bandeja h3 .ic{display:none}.bandeja.nome h3 b{font-size:1.25rem}.bandeja .item{font-size:0.875rem;padding:3px 0.375rem;min-height:0}.item{font-size:1.0625rem;min-height:3.5rem}
 .pontos i{width:0.6875rem;height:0.6875rem}.pontos{gap:0.3125rem}
 .placar{left:1rem;top:0.625rem}.placar b{font-size:2.875rem}.laudo{padding:1rem 1.125rem}.laudo .robo{width:3.375rem}.laudo>div{flex-basis:13.75rem}.laudo h2{font-size:1.4375rem}
+}
+/* decomposition: the whole task always takes the same room, and is divided inside it */
+.cena{padding:1rem 1.5rem 1.25rem;gap:.875rem}
+/* which step this is */
+.etapa{display:flex;align-items:baseline;gap:.75rem;height:2.5rem;line-height:2.5rem;background:var(--lilas);color:var(--preto);padding:0 1.5rem;white-space:nowrap}
+.etapa b{font-size:1.125rem;font-weight:400;line-height:1}.etapa h3{font-size:1.625rem;line-height:2.375rem}.etapa span{font-size:1.125rem;line-height:1}
+.fala .balao{min-height:6.625rem;padding:.75rem 1.5rem}.fala .balao h2{font-size:1.875rem}.fala .balao .sub{font-size:1.125rem}.sub:empty{display:none}
+.feito .fala .balao{min-height:9rem}.feito .mao{min-height:3.5rem}.feito .comando{display:none}
+/* two sides: on the left, what the student does; on the right, the robot standing on its own list */
+@media(min-width:861px){
+.cena:not(.final){display:grid;grid-template-columns:2.35fr 1fr;grid-template-rows:auto auto auto auto;align-content:start;gap:0 1.75rem;padding:1.125rem 1.5rem 1.125rem}
+.cena:not(.final) :is(.fala,.obra){display:contents}
+.etapa{grid-area:1/1}.cena:not(.final) .balao{grid-area:2/1}.mao{grid-area:3/1;margin-top:.875rem}.todo{grid-area:4/1;margin-top:.75rem}
+.cena:not(.final) .fala .robo{grid-area:1/2/3/3;align-self:end;width:8.5rem;margin:0 0 -.875rem 2.25rem}
+.cena.feito:not(.final) .fala .robo{margin-bottom:1.5rem}
+.cena.feito .quadro{margin-top:-2.375rem}
+.cena.feito:not(.final) .balao{flex-wrap:nowrap}.cena.feito:not(.final) .balao>div{flex:1 1 0}.cena.feito:not(.final) .balao button{flex:none}
+.quadro{grid-area:3/2/5/3;align-self:end;height:22.125rem}.quadro .robo{display:none}
+.cena:not(.final) .balao::before{left:auto;right:-1.5rem;border-width:.875rem 0 .875rem 1.5625rem;border-color:transparent transparent transparent var(--azul);margin-top:-1.5rem}
+}
+/* the command, always right above what is to be moved */
+.mao{min-height:5.875rem;display:flex;flex-direction:column;justify-content:flex-end;gap:.5rem}
+.comando{display:flex;align-items:center;gap:.5rem;font-size:1.375rem;font-weight:600;line-height:1.2;min-height:1.875rem}
+.comando .ic{color:var(--azul);stroke-width:2;width:1.625rem;height:1.625rem}.comando.quieto{visibility:hidden}
+.pecas:empty{display:none}
+.balao:has(.fb:not(:empty)) .sub{display:none}
+.fb:not(:empty){margin-top:.375rem}
+.pecas{display:flex;gap:.75rem;min-height:3.5rem}
+.pecas .peca{flex:1 1 0;padding:.25rem .625rem;line-height:1.15}
+.peca{display:flex;align-items:center;gap:.5rem;text-align:left;background:#fff;border:1.5px solid var(--preto);color:var(--preto);padding:.375rem .875rem;font-size:1.125rem;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.peca:hover{background:var(--lilas1)}
+.peca[data-fixo]{cursor:default}.peca[data-fixo]:hover{background:#fff}
+.peca{position:relative}
+/* blue edge, grip dots and a block behind: this can be moved */
+.peca:not([data-fixo]){border:2px solid var(--azul);box-shadow:.25rem .25rem 0 var(--lilas)}
+.peca:not([data-fixo])::before{content:'';flex:none;width:.75rem;height:1.25rem;background:radial-gradient(circle,var(--azul) .125rem,transparent .1406rem) 0 0/.375rem .4167rem}
+.peca:not([data-fixo]):hover{translate:-2px -2px;box-shadow:.4375rem .4375rem 0 var(--lilas)}
+.peca.arr:not([data-fixo]){box-shadow:.625rem .625rem 0 rgba(12,12,14,.25)}
+.raiz:not([data-fixo])::before{scale:1.7;margin-right:1rem}
+.quadro .vaga>.peca:not([data-fixo]){box-shadow:none;gap:.375rem}.quadro .vaga>.peca:not([data-fixo]):hover{translate:none}.quadro .vaga>.peca:not([data-fixo])::before{width:.5625rem;height:1rem;background-size:.28rem .33rem}
+.fantasma{position:fixed;left:0;top:0;z-index:50;pointer-events:none;color:var(--preto)}.fantasma .ic{width:3.5rem;height:3.5rem;margin:-.25rem 0 0 -1.5rem;fill:#fff;stroke-width:1.5}
+.cena:has(.arr,.sel) .quadro.alvo{outline:.25rem solid var(--lilas);outline-offset:.25rem}
+.cena:has(.arr,.sel) .vaga.alvo:not(:has(>.peca)){background:var(--lilas1);border-color:var(--azul)}
+.peca.some{opacity:0;transition:opacity .3s}
+.obra{display:grid;grid-template-columns:2.35fr 1fr;gap:1.5rem}
+.todo{position:relative;height:15.5rem}
+.raiz,.vaga>.peca{position:absolute!important;inset:0;width:100%;height:100%;transition:height .55s cubic-bezier(.3,1.3,.6,1),width .55s,background .3s}
+.raiz{justify-content:center;font:300 2.75rem/1.15 var(--tit);text-align:center}
+.raiz.aberto,.raiz.aberto:hover{height:3rem;font:600 1.375rem/1.2 var(--tit);background:var(--preto);color:#fff;border-color:var(--preto)}
+.ramos{position:absolute;inset:3.625rem 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
+.vaga{position:relative;border:2px dashed #868998;cursor:pointer;animation:chega .4s both}
+.vaga:has(>.peca){border-color:transparent}
+.vaga>.peca{inset:-2px;width:calc(100% + 4px);height:calc(100% + 4px);justify-content:center;text-align:center;font-size:1.25rem}
+.vaga>.peca.aberto,.vaga>.peca.aberto:hover{height:3rem;background:var(--lilas);border-color:var(--lilas);font-weight:600;font-size:1.125rem}
+.sub2{position:absolute;inset:3.375rem -2px -2px;display:grid;grid-template-rows:1fr 1fr;gap:.5rem}
+.sub2 .vaga>.peca{font-size:1.125rem}
+.vaga>.peca.feito,.vaga>.peca.feito:hover{font-size:1.0625rem;padding:.25rem .375rem;background:var(--azul);border-color:var(--azul);color:#fff}
+.quadro{background:#000;color:#fff;padding:1rem;display:flex;flex-direction:column;gap:.5rem;cursor:pointer}
+.quadro h3{font-size:1.375rem;font-weight:600;display:flex;align-items:center;gap:.625rem}.quadro .robo{width:1.875rem;height:2.0625rem;flex:none}.quadro .robo .fio{stroke:#fff}.quadro .robo .cor{fill:var(--lilas)}.quadro .robo .cab{fill:var(--azul7)}
+.quadro ul{list-style:none;margin:0;padding:0;flex:1;display:grid;grid-template-rows:repeat(5,1fr);gap:.375rem}
+.quadro li{border:1.5px dashed #868998;display:flex;align-items:center;gap:.5rem;padding:0 .625rem;font-size:1.125rem;line-height:1.15}
+.quadro li.tem{background:var(--lilas1);border:1.5px solid var(--lilas1);color:var(--preto)}
+.quadro li .ic{color:var(--azul);stroke-width:3}
+.quadro.isca,.vaga.isca{animation:isca 1.5s .6s 3}
+.sel{outline:.3125rem solid var(--lilas);outline-offset:0;z-index:3}
+.arr{z-index:20;position:relative;cursor:grabbing;outline:.3125rem solid var(--lilas);pointer-events:none;rotate:-2deg}
+/* the board with text in every line */
+.quadro ol{list-style:none;margin:0;padding:0;flex:1;display:grid;grid-template-rows:repeat(5,1fr);gap:.375rem}
+.quadro.seis ol{grid-template-rows:repeat(6,1fr);gap:.25rem}
+.quadro li.abre{border-style:solid;border-color:#545763;padding-right:.1875rem}
+.quadro li.abre>span{flex:none}.quadro li u{margin-left:auto;text-decoration:none;width:4.75rem;text-align:center;font-size:1.25rem;color:var(--claro)}
+.quadro li .vaga{flex:1;align-self:stretch;margin:.1875rem 0;border-width:1.5px;border-color:#BDBFC7}
+.quadro li .vaga:has(>.peca){border-color:transparent}
+.quadro li .vaga>.peca{inset:-1.5px;width:calc(100% + 3px);height:calc(100% + 3px);min-height:0;font-size:1.0625rem;line-height:1.1;padding:0 .375rem;background:var(--lilas1);border-color:var(--lilas1)}
+.quadro li>b{font:300 1.375rem/1 var(--tit);color:#BDBFC7;width:1.125rem}
+.quadro.seis .vaga>.peca{justify-content:flex-start;text-align:left}
+.quadro li.agora{outline:.1875rem solid var(--lilas)}.quadro li.foi{border-color:var(--claro);background:var(--azul)}.quadro li.foi>b{color:#fff}
+.quadro li.falha{outline:.1875rem solid #fff}.quadro li.falha .vaga>.peca{background:#fff;color:var(--erro);border-color:#fff;font-weight:600}
+/* patterns */
+.tab{height:100%;display:grid;grid-template-rows:auto repeat(5,1fr);gap:.375rem}
+.lin{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;align-items:center;gap:0;min-height:0;padding:0 0 0 1.75rem;width:100%}
+.lin:not([data-fixo])::before{position:absolute;left:.5rem;top:calc(50% - .625rem)}
+.lin>*{height:100%;display:flex;align-items:center;font-weight:400}.lin>span{justify-content:center;border-left:1px solid var(--linha)}
+.lin>b{font-weight:600}.lin i{font-style:normal}.lin>b>i+i{display:none}
+.lin.cab{padding-bottom:.125rem}.lin.cab>span{border:0;gap:.375rem;color:var(--mudo)}.lin.cab b b,.lin.cab span b{color:var(--preto);font:600 1.25rem var(--tit)}
+.lin.igual,.lin.igual:hover{background:var(--azul)!important;border-color:var(--azul);color:#fff}
+.lin>span.eco{background:var(--lilas);color:var(--preto);font-weight:600}
+/* abstraction */
+/* the card is a badge: slot for the ribbon, picture and two fields */
+.fichap{height:100%;background:#fff;border:2px solid var(--preto);padding:0 1.25rem 1.25rem;display:grid;grid-template:3rem 1fr 1fr/10rem 1fr;gap:.75rem 1.25rem;cursor:pointer;position:relative}
+.fichap h3{grid-column:1/3;margin:0 -1.25rem;padding:0 1.25rem;background:var(--preto);color:#fff;font-size:1.375rem;display:flex;align-items:center}
+.fichap h3::after{content:'';width:5rem;height:.75rem;border-radius:.375rem;background:var(--neve);margin-left:auto}
+.foto{grid-row:2/4;background:var(--lilas1);display:grid;place-items:end center;overflow:hidden}.foto .ic{width:9rem;height:9rem;color:var(--azul);fill:var(--azul);margin-bottom:-1.375rem}
+.fichap .vaga>.peca{font:300 2rem var(--tit)}.fichap .vaga>.peca b{font-weight:600}
+/* algorithm */
+.monte{height:100%;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:.75rem}
+.lugar{border:1.5px dashed var(--linha);display:grid}.lugar:has(.peca){border-color:transparent}
+.lugar .peca{margin:-1.5px;justify-content:center;text-align:center;font-size:1.25rem}
+.ligar{display:flex;align-items:center;justify-content:center;gap:.625rem;font-size:1.25rem;padding:0 2.5rem}
+.palco{height:100%;display:flex;flex-direction:column;gap:.75rem}
+.palco h3{background:#fff;border:1.5px solid var(--preto);height:3rem;display:grid;place-items:center;font-size:1.375rem;font-weight:400}
+.palco.lida h3{background:var(--preto);color:#fff;font-weight:600}
+.feitos{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:.5rem .75rem}
+.feitos>div{border:2px dashed #868998;color:var(--mudo);display:flex;align-items:center;justify-content:center;gap:.625rem;font-size:1.1875rem;transition:background .3s,color .3s}
+.feitos>div .ic{width:2rem;height:2rem}.feitos>div:last-child{grid-area:1/3/3/4;flex-direction:column}
+.feitos>div:nth-child(1){grid-area:1/1}.feitos>div:nth-child(2){grid-area:2/1}.feitos>div:nth-child(3){grid-area:1/2}.feitos>div:nth-child(4){grid-area:2/2}
+.feitos>.ok{background:var(--azul);border:2px solid var(--azul);color:#fff;font-weight:600}.feitos>.falha{border:2px solid var(--erro);color:var(--erro);font-weight:600;background:#fff}
+.turma{height:100%;display:flex;flex-direction:column;gap:.5rem}
+.turma h3{font-size:1.375rem;font-weight:400;line-height:1}.turma h3 b{font:300 2.75rem/1 var(--tit);color:var(--azul);font-variant-numeric:tabular-nums}
+.turma>div{flex:1;display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(3,1fr);gap:.625rem .75rem}
+.turma i{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:2px}
+.turma s{background:#fff;border:1.5px solid #868998;transition:background .25s,border-color .25s}.turma s:last-child{grid-area:1/3/3/4}
+.turma i.ok s{background:var(--azul);border-color:var(--azul)}.turma i.ok s:nth-child(2){transition-delay:.05s}.turma i.ok s:nth-child(3){transition-delay:.1s}.turma i.ok s:nth-child(4){transition-delay:.15s}.turma i.ok s:last-child{background:var(--lilas);border-color:var(--lilas);transition-delay:.2s}
+/* end */
+.fim{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.fim li{background:#fff;border:1.5px solid var(--preto);padding:1rem 1.25rem 1.125rem}.fim h3{color:var(--azul);font-size:1.375rem;margin-bottom:.25rem}
+.pergunta{font:300 1.75rem/1.2 var(--tit)}
+@media(max-width:860px){
+.etapa{height:1.875rem;line-height:1.875rem;gap:.5rem;padding:0 .75rem}.etapa b{font-size:.875rem}.etapa h3{font-size:1.1875rem;line-height:1.8125rem}.etapa span{font-size:.875rem}
+.fala .robo{width:3rem}.fala{padding:0}.fala .balao,.feito .fala .balao{min-height:7.25rem;padding:.5rem .75rem}.fala .balao h2{font-size:1.25rem}.fala .balao .sub{font-size:1.0625rem}
+.mao{display:contents}.comando{order:1;font-size:1.0625rem;min-height:2.5rem;gap:.375rem}.mao:has(.pecas>*) .comando{order:3}.comando .ic{width:1.5rem;height:1.5rem}
+.cena{gap:.625rem;padding:.625rem .875rem .75rem}
+.pecas{flex-wrap:wrap;gap:.4375rem;min-height:0}
+.pecas .peca{flex:1 1 calc(50% - .5rem);font-size:1rem;line-height:1.15;min-height:2.875rem;padding:.25rem .625rem}
+.obra{display:contents}.etapa,.fala{order:0}.todo{order:2;flex:none}.pecas{order:4}.quadro{order:5;margin-top:auto}
+.todo{height:17rem}
+.raiz{font-size:2rem}.raiz.aberto,.raiz.aberto:hover{min-height:0;height:2.625rem;font-size:1.125rem}
+.ramos{inset:3.0625rem 0 0;grid-template-columns:1fr;grid-template-rows:repeat(3,1fr);gap:.4375rem}
+.vaga>.peca{font-size:1.125rem}
+.vaga>.peca.aberto,.vaga>.peca.aberto:hover{width:38%;height:calc(100% + 4px);font-size:1rem;line-height:1.2;padding:.25rem .5rem}
+.sub2{inset:-2px -2px -2px 39.5%;gap:.3125rem}.sub2 .vaga>.peca{font-size:1rem;line-height:1.1;padding:0 .5rem;min-height:0}.sub2 .vaga>.peca.feito{font-size:.9375rem;padding:0 .25rem;gap:.25rem}
+.quadro{flex-direction:row;align-items:center;justify-content:space-between;padding:.75rem .875rem}
+.quadro h3{font-size:1.125rem}.quadro .robo{width:1.5rem;height:1.65rem}.peca:not([data-fixo])::before{width:.5625rem;height:1rem;background-size:.28rem .33rem}
+.quadro ul{flex:none;grid-template-rows:none;grid-template-columns:repeat(5,1.75rem)}
+.quadro li{font-size:0;height:1.75rem;padding:0;justify-content:center;gap:0}.quadro li .ic{width:1.25rem;height:1.25rem}
+.quadro.cheio{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:.375rem;padding:.625rem .75rem .75rem}
+.quadro.cheio ol{flex:none;grid-template-rows:none;grid-auto-rows:2.125rem;gap:.25rem}
+.quadro.cheio li{font-size:1rem;height:auto;padding:0 .5rem;justify-content:flex-start;gap:.5rem}.quadro.cheio li.abre{padding-right:.125rem}
+.quadro.seis .vaga>.peca{padding:0 .375rem}.cena:has(.seis) .fala .balao{min-height:6.375rem}.quadro li .vaga{margin:.125rem 0}.quadro li .vaga>.peca{font-size:1rem}
+.todo:has(.tab){height:14.75rem}.tab{gap:.25rem}.todo:has(.resto){height:9.75rem}.resto{grid-template-rows:auto repeat(3,1fr)}.resto .igual{display:none}.lin,.lin.cab{grid-template-columns:4.75rem 1fr 1fr 1fr;font-size:.875rem;line-height:1.1;padding-left:1.25rem}.lin:not([data-fixo])::before{left:.3125rem;top:calc(50% - .5rem)}
+.lin>b>i{display:none}.lin>b>i+i{display:inline}.lin.cab>span{flex-direction:column;gap:0;justify-content:center;font-size:.9375rem}.lin.cab span b{font-size:1.0625rem;height:auto}
+.todo:has(.fichap){height:10.5rem}.fichap{padding:0 .75rem .75rem;gap:.5rem .75rem;grid-template:2rem 1fr 1fr/6rem 1fr}.fichap h3{font-size:1.0625rem;margin:0 -.75rem;padding:0 .75rem}.fichap h3::after{width:3.5rem;height:.5rem}.foto .ic{width:5.5rem;height:5.5rem;margin-bottom:-.875rem}.fichap .vaga>.peca{font-size:1.375rem;min-height:0}
+.cena:has(.quadro.cheio) .pecas .peca{flex:1 1 calc(33% - .5rem);justify-content:center;text-align:center;padding:.25rem .375rem}
+.todo:has(.monte,.palco,.turma){height:9rem}.quadro.cheio.seis ol{grid-auto-rows:2rem}.monte{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:.4375rem}.lugar .peca{font-size:.9375rem;line-height:1.1;min-height:0;padding:.125rem .375rem;gap:.375rem}
+.ligar{flex:1;min-height:2.625rem;font-size:1.125rem}
+.palco{gap:.4375rem}.palco h3{height:2.375rem;font-size:1.125rem}.feitos{gap:.4375rem}.feitos>div{flex-direction:column;gap:.125rem;font-size:.9375rem}.feitos>div .ic{width:1.5rem;height:1.5rem}
+.turma h3{font-size:1.125rem}.turma h3 b{font-size:2rem}.turma>div{gap:.375rem}
+.fim{grid-template-columns:1fr;gap:.5rem}.fim li{padding:.625rem .875rem .75rem;font-size:1.0625rem}.fim h3{font-size:1.1875rem}.pergunta{font-size:1.375rem}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}}
 </style>
@@ -271,11 +303,6 @@ button.pal:hover{background:var(--lilas1);border-color:var(--preto)}
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const M=$('#m'),CALMO=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const espera=ms=>new Promise(r=>setTimeout(r,CALMO?ms/4:ms));
-/* IT support of a company: a = equipment, p = software, u = access, h = rare ones, for a person */
-const NOME=t=>`${IC[t]}${TIPO[t]}`;
-const TIPO={a:'Equipamentos',p:'Programas',u:'Acessos',h:'Pessoas'};
-let naMao=0;
-
 /* icons: Lucide (ISC), thin outline */
 const ic=d=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const IC={a:ic('<rect x="2" y="3" width="20" height="14"/><path d="M8 21h8M12 17v4"/>'),
@@ -312,21 +339,6 @@ function toca(f,d=.12,v=.05,tipo='sine',q=0){
 const bom=()=>{toca(523);toca(784,.18,.05,'sine',.08)},ruim=()=>toca(150,.2,.05,'triangle'),festa=()=>[523,659,784,1047].forEach((f,i)=>toca(f,.4,.05,'sine',i*.1));
 $('#som').innerHTML=IC.som;$('#som').onclick=e=>{som=!som;const b=$('#som');b.innerHTML=som?IC.som:IC.mudo;b.setAttribute('aria-pressed',som);b.title=som?'Som ligado':'Som desligado'};
 
-/* the same 200 messages from the first scene to the last */
-function sorteio(s){return()=>(s=(s*16807)%2147483647)/2147483647}
-function gera(n,raros,semente){
-  const r=sorteio(semente),l=[];
-  for(let i=0;i<n;i++){
-    if(raros.includes(i)){l.push(['h']);continue}
-    const o=['a','p','u'].sort(()=>r()-.5),q=r();
-    l.push(o.slice(0,q<.5?1:q<.82?2:3));
-  }
-  return l;
-}
-const SUP=gera(200,[7,19,31,52,80,113,150,188],41);
-const conta=(l,t)=>l.flat().filter(x=>!t||x===t).length;
-const PED=conta(SUP);
-
 function hora(h){$('#hora').textContent=h}
 function pilar(n){$$('#pil li').forEach((l,i)=>{l.className=i<n?'ok':i===n?'on':'';i===n?l.setAttribute('aria-current','step'):l.removeAttribute('aria-current')})}
 function poe(html){M.innerHTML=html;scrollTo(0,0);const h=$('h2',M);if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
@@ -343,294 +355,264 @@ function muda(no,pai,dur=420){ // FLIP: the piece really changes parent and trav
 }
 /* drag with mouse or finger; a click (or Enter) selects instead */
 function arrasta(el,{alvo,solta,toque}){
-  let x,y,on=false,mov=false;
+  let x,y,on=false,mov=false,dedo=false;
   el.addEventListener('pointerdown',e=>{if(e.button||el.dataset.fixo)return;x=e.clientX;y=e.clientY;on=true;mov=false});
   const mv=e=>{if(!on)return;const dx=e.clientX-x,dy=e.clientY-y;if(!mov&&Math.hypot(dx,dy)<7)return;if(!mov){mov=true;el.classList.add('arr')}el.style.translate=`${dx}px ${dy}px`};
-  const up=e=>{if(!on)return;on=false;if(!mov)return;el.classList.remove('arr');
+  const up=e=>{if(!on)return;on=false;if(!mov){if(e.type==='pointerup'&&el.contains(e.target)){dedo=true;toque()}return}el.classList.remove('arr');
     el.style.pointerEvents='none';const sob=document.elementFromPoint(e.clientX,e.clientY);el.style.pointerEvents='';
     const d=e.type==='pointerup'&&sob&&sob.closest(alvo);if(!d||solta(d)===false){const p=el.style.translate;el.style.translate='';el.animate([{translate:p||'0'},{translate:'0 0'}],{duration:CALMO?1:260,easing:'ease-out'})}
     setTimeout(()=>mov=false,0)};
   addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);
-  el.addEventListener('click',e=>{if(el.dataset.fixo)return;e.stopPropagation();if(!mov)toque()});
+  el.addEventListener('click',e=>{if(el.dataset.fixo)return;e.stopPropagation();if(!mov&&(!dedo||!e.detail))toque()});
 }
 function seleciona(el){const j=el.classList.contains('sel');$$('.sel').forEach(x=>x.classList.remove('sel'));if(!j){el.classList.add('sel');toca(440,.06,.03)}}
 
-/* 0 · opening */
-function abre(){
-  hora('09:00');pilar(-1);naMao=0;
-  cheia('<span style="white-space:nowrap">Segunda-feira,</span> 9h.','Você é o suporte de TI de uma empresa, e a caixa de mensagens lotou. Responda todo mundo até as 10h.','Ver a primeira mensagem',caos,'','mega');
-}
-
-/* 1 · by hand: two messages with no hurry, then 20 seconds against the queue */
-const GUIA=[['Hoje chega a estagiária nova! Preciso de um notebook para ela.','a','O notebook é um equipamento.'],['Vou montar o vídeo da festa da firma! Quero um editor de vídeo e acesso à pasta de fotos.','pu','Eram dois pedidos: o programa e o acesso.']];
-const CARTAS=[['Um mouse sem fio, por favor! O gato comeu o cabo do meu.','a'],['Quero o programa de desenho e acesso à pasta da marca.','pu'],['Você libera a agenda da sala de reunião para mim?','u'],['Quero um segundo monitor e um editor de planilhas.','ap'],
-['Dá para instalar um leitor de PDF?','p'],['Quero uma webcam e acesso ao calendário do time.','au'],['Preciso de um programa para gravar a tela.','p'],['Tem teclado silencioso? Meus colegas agradecem.','a']];
-function mesa(titulo,sub,lado){ // the same card in the guided part and against the clock
-  poe(`<section class="cena">${fala(titulo,sub)}<div class="mesa ${lado?'com':''}"><div class="carta"><p class="msg"></p>
-  <div class="tipos">${['a','p','u'].map(t=>`<button class="${t}" data-t="${t}" aria-pressed="false">${NOME(t)}</button>`).join('')}</div><button class="pri">Enviar resposta</button></div>${lado||''}</div></section>`);
-  $$('.tipos button',M).forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');toca(440,.05,.03);$$('.isca',M).forEach(x=>x.classList.remove('isca'))});
-}
-function mostra(txt){const m=$('.msg',M);m.textContent=`“${txt}”`;m.animate([{opacity:0,translate:'0 10px'},{opacity:1,translate:'0 0'}],{duration:CALMO?1:200});$$('.tipos button',M).forEach(b=>b.setAttribute('aria-pressed','false'))}
-function confere(certo){ // true when exactly the right topics are marked; otherwise says what to change
-  const q=$$('.tipos button[aria-pressed=true]',M).map(b=>b.dataset.t);
-  if(!q.length){diz('Marque o que a pessoa pediu antes de enviar.','ruim');return false}
-  const sobra=q.find(t=>!certo.includes(t)),falta=[...certo].find(t=>!q.includes(t));
-  if(sobra){diz(`Esta pessoa não pediu ${TIPO[sobra].toLowerCase()}. Desmarque.`,'ruim');return false}
-  if(falta){diz('Ela pediu mais uma coisa. Leia até o fim.','ruim');return false}
-  return true;
-}
 function confete(b){ // a small party for each right answer
   if(CALMO)return;const r=b.getBoundingClientRect(),cor=['#052FD3','#9E89DC','#0C0C0E','#5F8BEC'];
   for(let k=0;k<22;k++){const e=document.createElement('i'),g=Math.random()*Math.PI*2,d=60+Math.random()*110;
     e.style.cssText=`position:fixed;z-index:40;pointer-events:none;left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;width:10px;height:10px;background:${cor[k%4]};border-radius:${k%3?'50%':'2px'}`;document.body.append(e);
     e.animate([{transform:'none',opacity:1},{transform:`translate(${Math.cos(g)*d*1.6}px,${Math.sin(g)*d-40}px) rotate(${g*200}deg)`,opacity:1,offset:.6},{transform:`translate(${Math.cos(g)*d*1.8}px,${Math.sin(g)*d+60}px) rotate(${g*300}deg)`,opacity:0}],{duration:850,easing:'cubic-bezier(.1,.7,.4,1)'}).onfinish=()=>e.remove()}
 }
-function caos(){
-  let i=0;hora('09:00');naMao=0;
-  mesa('Marque tudo o que a pessoa pediu e envie.','Treino sem pressa. <b class="conta">Mensagem 1 de 2.</b>');mostra(GUIA[0][0]);$$('.tipos button',M).forEach(b=>b.classList.add('isca'));
-  $('.carta .pri',M).onclick=async e=>{
-    if(!confere(GUIA[i][1]))return;
-    const b=e.currentTarget;b.disabled=true;naMao++;diz('Resposta enviada! '+GUIA[i][2],'bom');confete(b);await espera(1500);b.disabled=false;
-    if(++i<GUIA.length){diz('');$('.conta',M).textContent='Mensagem 2 de 2.';return mostra(GUIA[i][0])}
-    cheia('É isso. Agora, a fila de verdade.','Você tem 15 segundos. Responda quantas mensagens conseguir.','Começar os 15 segundos',corrida,'feliz');
-  };
-}
-function corrida(){
-  const DUR=15;let i=0,seg=0,chegou=10,vivo=true;
-  mesa('Responda quantas conseguir!',`<span class="tempo"><i></i></span><b class="resta">${DUR} s</b>`,`<aside class="fila"><h3><b>8</b> esperando resposta</h3><div class="pontos" aria-hidden="true"></div><button class="pular">Pular o tempo</button></aside>`);
-  const P=$('.fila .pontos',M),fila=()=>{const n=chegou-naMao;$('.fila h3 b',M).textContent=n;while(P.children.length<n)P.append(document.createElement('i'));while(P.children.length>n)P.lastChild.remove()};
-  mostra(CARTAS[0][0]);fila();
-  $('.carta .pri',M).onclick=()=>{if(!vivo||!confere(CARTAS[i%CARTAS.length][1]))return;naMao++;i++;diz('Enviada. Próxima!','bom');confete($('.carta .pri',M));mostra(CARTAS[i%CARTAS.length][0]);fila()};
-  const tique=setInterval(()=>{
-    if(!P.isConnected)return clearInterval(tique);
-    seg+=.25;const k=Math.min(1,seg/DUR),antes=chegou;chegou=Math.round(10+190*k**1.5);fila();if(chegou>antes)toca(260+k*260,.05,.012);
-    $('.tempo i',M).style.width=(1-k)*100+'%';$('.resta',M).textContent=Math.ceil(DUR-seg)+' s';hora('09:'+String(Math.floor(k*25)).padStart(2,'0'));
-    $('.fila',M).style.setProperty('--q',k);if(k===1)para();
-  },250);
-  const para=async()=>{
-    if(!vivo)return;vivo=false;clearInterval(tique);chegou=200;fila();$$('button',M).forEach(b=>b.disabled=true);diz('Tempo!');toca(110,.5,.07,'triangle');await espera(1100);
-    hora('09:25');
-    cheia(`Chegaram 200. Você respondeu ${naMao}.`,'Era para não dar tempo mesmo. Uma por uma não funciona. Me ensine a atender, em quatro passos?','Dividir o problema',decompoe,'triste','',1);
-  };
-  $('.pular',M).onclick=para;
+/* 0 · opening */
+const le=ms=>new Promise(r=>setTimeout(r,ms)); // time to read: never shortened
+function abre(){
+  hora('09:00');pilar(-1);
+  cheia('<span style="white-space:nowrap">Segunda-feira,</span> 9h.','Você é o suporte de TI. Às 10h chegam 30 pessoas novas na empresa, e nada está pronto para elas.','Começar pela primeira pessoa',decompoe,'','mega');
 }
 
-/* 2 · decomposition: cut the message */
-function decompoe(){
-  hora('09:30');pilar(0);
-  const P=['Quero um monitor bem grande','com base giratória.','Também quero um editor de vídeo','em português.','E você libera','a pasta do projeto?'];
-  const CERTO=[1,3],PORQUE={0:'Aqui não: a base giratória é do mesmo monitor.',2:'Aqui não: é um programa só, em português.',4:'Aqui não: a pergunta sobre a pasta é uma só.'};
-  const cortes=new Set();
-  poe(`<section class="cena">${fala('Corte a mensagem em três pedidos.','Clique na tesoura onde um pedido termina e outro começa.')}<div class="recuo"><div class="cartas"></div></div></section>`);
-  const desenha=()=>{
-    const pronta=cortes.size===2,abreP=k=>`<div class="papel ${pronta?'apu'[k]:''}">${pronta?IC['apu'[k]]+'<span>':''}`;let h=abreP(0),k=0;P.forEach((t,i)=>{h+=t;if(i<P.length-1)h+=cortes.has(i)?`${pronta?'</span>':''}</div>${abreP(++k)}`:pronta?' ':` <button class="corte" data-i="${i}" aria-label="Cortar depois de: ${t}"><span>${IC.corte}</span></button> `});
-    $('.cartas',M).innerHTML=h+'</div>';
-    $$('.corte',M).forEach(b=>b.onclick=()=>corta(+b.dataset.i,b));
-  };
-  const corta=async(i,b)=>{
-    if(!CERTO.includes(i)){treme(b.closest('.papel'));return diz(PORQUE[i],'ruim')}
-    cortes.add(i);toca(1200,.06,.05,'sawtooth');desenha();
-    $$('.papel',M).forEach((p,k)=>p.animate([{translate:`0 ${-22*k}px`,rotate:'0deg'},{translate:'0 0',rotate:'0deg'}],{duration:CALMO?1:380,easing:'cubic-bezier(.3,1.6,.6,1)'}));
-    if(cortes.size<2)return diz('Um pedido separado. Ainda há dois juntos.','bom');
-    diz('Uma mensagem virou três pedidos. Agora, a fila inteira.','bom');await espera(1300);
-    /* 200 rings (messages) open into the requests they carry, each kind with its shape and color */
-    const d=document.createElement('div');d.className='pontos';d.setAttribute('aria-hidden','true');d.innerHTML='<i></i>'.repeat(200);$('.recuo',M).append(d);await espera(1000);
-    d.classList.add('brota');d.innerHTML=SUP.flat().map((t,k)=>`<i class="${t}" style="animation-delay:${k*4}ms"></i>`).join('');
-    d.insertAdjacentHTML('beforebegin',`<div class="legenda">${['a','p','u','h'].map(t=>`<span><span class="pontos"><i class="${t}"></i></span>${t==='h'?'Outros':TIPO[t]}: ${conta(SUP,t)}</span>`).join('')}</div>`);await espera(1700);
-    fecho(`200 mensagens, ${PED} pedidos simples.`,'<b>Decomposição:</b> dividir um problema grande em partes menores.','Procurar padrões',padroes,2);
-  };
-  desenha();
+/* on a phone, the first tap after a drag may never become a click: when that happens, this makes the click */
+{let alvo=null,x=0,y=0,feito=-1e4,ult=null;const q=e=>e.target.closest&&!e.target.closest('.peca:not([data-fixo])')&&e.target.closest('button,[role=button]');
+ addEventListener('pointerdown',e=>{alvo=e.pointerType==='touch'?q(e):null;x=e.clientX;y=e.clientY},true);
+ addEventListener('pointerup',e=>{const el=alvo;alvo=null;if(!el||q(e)!==el||Math.hypot(e.clientX-x,e.clientY-y)>10)return;ult=el;setTimeout(()=>{if(ult===el&&el.isConnected&&!el.disabled){ult=null;feito=performance.now();el.click()}},120)},true);
+ addEventListener('click',e=>{if(!e.isTrusted)return;if(performance.now()-feito<600){e.stopPropagation();e.preventDefault()}ult=null},true)}
+/* shared by the four steps */
+IC.mao=ic('<path d="M18 11V6a2 2 0 0 0-4 0M14 10V4a2 2 0 0 0-4 0v2M10 10.500V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.800 0-4.500-.860-5.990-2.340l-3.600-3.600a2 2 0 0 1 2.830-2.820L7 15"/>');
+const FAIXA=n=>{const [a,b]=[['Decomposição','dividir em partes'],['Padrões','achar o que se repete'],['Abstração','ficar com o essencial'],['Algoritmo','pôr em ordem']][n-1];return`<div class="etapa"><b>Passo ${n} de 4</b><h3>${a}</h3><span>${b}</span></div>`};
+const MAO=c=>`<div class="mao"><p class="comando">${IC.mao}<span>${c}</span></p><div class="pecas"></div></div>`; // what to do, right above the pieces
+const LISTA=t=>`${ROBO()}<span>${t}</span>`;
+const comando=t=>{const c=$('.comando',M);c.classList.toggle('quieto',!t);if(t){$('span',c).textContent=t;c.animate([{opacity:0,translate:'0 -8px'},{opacity:1,translate:'0 0'}],{duration:CALMO?1:350})}};
+/* a hand shows the gesture once, until the student touches something */
+function gesto(de,para){
+  if(CALMO)return;const a=de.getBoundingClientRect(),b=para.getBoundingClientRect(),h=document.createElement('div');h.className='fantasma';h.innerHTML=IC.mao;document.body.append(h);
+  const p=(r,k)=>`${r.left+r.width/2}px ${r.top+r.height*k}px`,fim=()=>{h.remove();removeEventListener('pointerdown',fim,true);removeEventListener('keydown',fim,true)};
+  h.animate([{translate:p(a,.72),opacity:0},{translate:p(a,.72),opacity:1,offset:.15},{translate:p(a,.72),scale:.8,opacity:1,offset:.28},{translate:p(b,.5),scale:.8,opacity:1,offset:.8},{translate:p(b,.5),opacity:0}],{duration:2300,delay:700,iterations:3,easing:'ease-in-out',fill:'both'}).onfinish=fim;
+  addEventListener('pointerdown',fim,true);addEventListener('keydown',fim,true)}
+const manda=(h,p)=>{diz('');$('.balao h2',M).textContent=h;comando(p);$('.balao>div',M).animate([{opacity:.1,translate:'0 8px'},{opacity:1,translate:'0 0'}],{duration:CALMO?1:350})};
+/* the places that take a piece now: they light up while something is being dragged */
+const chama=l=>{$$('.alvo',M).forEach(x=>x.classList.remove('alvo'));l.forEach(x=>{x.classList.remove('isca');void x.offsetWidth;x.classList.add('isca','alvo')})};
+const calma=()=>$$('.isca',M).forEach(x=>x.classList.remove('isca'));
+const noClique=(el,f)=>{el.addEventListener('click',e=>{if(e.target.closest('.peca'))return;e.stopPropagation();f()});el.addEventListener('keydown',e=>{if(e.target===el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();f()}})};
+
+/* 1 · decomposition: the student chooses the parts, and sees when to stop dividing */
+const TODO='Preparar a chegada da primeira pessoa';
+const COMP='Preparar o computador',ACES='Preparar os acessos',MESA='Reservar a mesa dela';
+const DIV={ // [piece, why it is not a good part]; no reason = right piece
+  todo:[['Adiantar um pouco','“Um pouco” é quanto? Eu não saberia quando parar.'],[COMP],[MESA],['Ligar o computador',`Isso é só um pedaço de “${COMP}”.`],[ACES]],
+  [COMP]:[['Instalar os programas'],['Aprontar o computador','É a mesma tarefa com outro nome. Não dividiu nada.'],['Separar um notebook'],['Criar a conta dela','Isso não faz parte do computador. É um acesso.']],
+  [ACES]:[['Resolver os acessos','É a mesma tarefa com outro nome. Não dividiu nada.'],['Liberar a pasta da equipe'],['Criar a conta dela'],['Liberar o que precisar','“O que precisar” é o quê? Eu ficaria adivinhando.']]};
+const GRANDE={[COMP]:'Ainda é grande. Qual computador? Com quais programas?',[ACES]:'Ainda é grande. Com qual conta? Acesso a quê?'};
+/* the order in which the robot takes the two halves, whatever order they were placed in */
+const ORDEM=['Separar um notebook','Instalar os programas','Criar a conta dela','Liberar a pasta da equipe'];
+
+async function decompoe(){
+  hora('09:05');pilar(0);
+  poe(`<section class="cena">${FAIXA(1)}${fala('O que eu preciso fazer?','')}${MAO('Arraste a tarefa para a lista do robô. Ou clique nela e depois na lista.')}<div class="obra"><div class="todo"><button class="peca raiz">${TODO}</button></div>
+  <div class="quadro" tabindex="0" role="button" aria-label="Lista do robô"><h3>${LISTA('Lista do robô')}</h3><ul>${'<li></li>'.repeat(5)}</ul></div></div></section>`);
+  const cena=$('.cena',M),Q=$('.quadro',M),P=$('.pecas',M),raiz=$('.raiz',M);
+  let vagas=[],recebe=null,pronto=null,motivo={};
+  const nome=p=>p.dataset.n;
+  const livre=()=>vagas.filter(v=>!$('.peca',v));
+  const noQuadro=p=>{calma();if(recebe)return recebe(p);if(vagas.length)diz('Primeiro, coloque as partes nos espaços.','ruim');return false};
+  const naVaga=(p,v)=>{
+    calma();if(!vagas.length||p.closest('.todo'))return false;
+    if(motivo[nome(p)]){treme(p);diz(motivo[nome(p)],'ruim');return false}
+    v=v&&livre().includes(v)?v:livre()[0];if(!v)return false;
+    p.classList.remove('sel');p.dataset.fixo=1;muda(p,v);
+    const n=livre().length;if(n){diz(n===1?'Isso! Falta uma parte.':`Isso! Faltam ${n} partes.`,'bom')}else{vagas=[];pronto()}
+    return true};
+  const liga=(p,n)=>{p.dataset.n=n;arrasta(p,{alvo:'.vaga,.todo,.quadro',solta:d=>d.matches('.quadro')?noQuadro(p):naVaga(p,d.matches('.vaga')?d:null),toque:()=>{calma();seleciona(p)}})};
+  noClique(Q,()=>{const s=$('.sel',M);if(s)noQuadro(s);else if(recebe||vagas.length)diz('Primeiro, clique em uma peça.')});
+  /* opens a block: it becomes the title of its own parts */
+  const divide=async(bloco,onde,classe,n,l)=>{
+    bloco.classList.remove('sel');bloco.dataset.fixo=1;bloco.classList.add('aberto');toca(300,.15,.05,'triangle');
+    const r=document.createElement('div');r.className=classe;r.innerHTML=`<div class="vaga" tabindex="0" role="button" aria-label="Espaço vazio"></div>`.repeat(n);
+    await espera(350);onde.append(r);vagas=$$('.vaga',r);
+    vagas.forEach(v=>noClique(v,()=>{const s=$('.sel',M);if(s)naVaga(s,v);else if(vagas.length)diz('Primeiro, clique em uma peça.')}));
+    motivo=Object.fromEntries(l.filter(x=>x[1]));
+    P.replaceChildren(...l.map(([t],k)=>{const b=document.createElement('button');b.className='peca';b.textContent=t;liga(b,t);b.animate([{opacity:0,translate:'0 -14px'},{opacity:1,translate:'0 0'}],{duration:CALMO?1:300,delay:k*70,fill:'backwards'});return b}));
+    chama(vagas);const todas=[...vagas];
+    await new Promise(r=>pronto=r);
+    comando('');$$('.peca',P).forEach(p=>{p.dataset.fixo=1;p.classList.add('some')});setTimeout(()=>P.replaceChildren(),CALMO?1:350);
+    todas.forEach(v=>{v.removeAttribute('tabindex');v.removeAttribute('role');v.removeAttribute('aria-label')});
+    return todas.map(v=>$('.peca',v))};
+  /* the robot takes a small task: it stays in the drawing, done, and enters the board */
+  const faz=p=>{
+    const li=$('.quadro li:not(.tem)',M),a=p.getBoundingClientRect();li.className='tem';li.innerHTML=IC.bom+nome(p);
+    const b=li.getBoundingClientRect();li.animate([{translate:`${a.left-b.left}px ${a.top-b.top}px`},{translate:'0 0'}],{duration:CALMO?1:480,easing:'cubic-bezier(.2,.8,.2,1)'});
+    p.classList.remove('sel');p.dataset.fixo=1;p.classList.add('feito');p.innerHTML=IC.bom+`<span>${nome(p)}</span>`;toca(700,.14)};
+
+  /* the whole task does not fit */
+  liga(raiz,TODO);chama([Q]);gesto(raiz,Q);
+  await new Promise(r=>recebe=()=>{recebe=null;raiz.classList.remove('sel');treme(Q);diz('Grande demais! Não sei nem por onde começar.','ruim');r();return false});
+  raiz.dataset.fixo=1;comando('');await le(2300);
+  manda('Divida a tarefa em três partes.','Arraste três peças para os espaços. Duas não servem.');
+  const tres=await divide(raiz,$('.todo',M),'ramos',3,DIV.todo);
+  hora('09:10');diz('Três partes que, juntas, dão a tarefa inteira.','bom');await le(2000);
+
+  /* which one is already small enough? */
+  manda('Qual destas partes eu já consigo fazer?','Arraste para a lista do robô a parte que já é uma tarefa só.');
+  tres.forEach(p=>delete p.dataset.fixo);chama([Q]);
+  const mesa=await new Promise(r=>recebe=p=>{
+    if(GRANDE[nome(p)]){p.classList.remove('sel');treme(Q);diz(GRANDE[nome(p)],'ruim');return false}
+    recebe=null;r(p);return false});
+  tres.forEach(p=>p.dataset.fixo=1);comando('');await espera(280);faz(mesa);diz('Esta eu faço: é uma tarefa só.','bom');await le(2000);
+
+  /* the other two are divided once more */
+  for(const n of [COMP,ACES]){
+    const b=tres.find(p=>nome(p)===n);
+    manda(n===COMP?'Esta ainda é grande. Divida em duas.':'Falta esta. Divida em duas também.',`Arraste duas peças para “${n}”. Duas não servem.`);
+    const dois=await divide(b,b.parentNode,'sub2',2,DIV[n]);
+    hora(n===COMP?'09:15':'09:20');diz('Agora sim, tarefas que eu consigo fazer.','bom');await espera(500);
+    for(const p of dois.sort((x,y)=>ORDEM.indexOf(nome(x))-ORDEM.indexOf(nome(y)))){faz(p);await espera(450)}
+    await le(1300)}
+  confete(Q);
+  fecho('Tudo pronto para a primeira pessoa.','<b>Decomposição:</b> dividir um problema grande em partes menores, até conseguir resolver cada uma.','Faltam 29 pessoas',padroes,2);
 }
 
-/* 3 · patterns: the student starts, the rest follows */
-const ITENS=[['a','Monitor bem grande'],['p','Editor de vídeo'],['u','Liberar a pasta do projeto'],['p','Programa de desenho'],['a','Mouse sem fio'],['u','Entrar na agenda do time'],['u','Ver a escala de férias'],['a','Teclado silencioso'],['p','Leitor de PDF'],['a','Fone com microfone'],['u','Entrar no grupo de avisos'],['p','Editor de planilhas'],['a','Webcam'],['p','Gravador de tela'],['u','Abrir a pasta de fotos']];
-function padroes(){
-  hora('09:35');pilar(1);
-  poe(`<section class="cena">${fala('Junte dois pedidos parecidos em cada caixa.','Arraste, ou clique no pedido e depois na caixa.')}
-  <div class="solto">${ITENS.map(([t,x])=>`<button class="item" data-t="${t}">${x}</button>`).join('')}</div>
-  <div class="bandejas">${[1,2,3].map(n=>`<div class="bandeja" tabindex="0" role="button" aria-label="Caixa ${n}"><h3><span>Caixa ${n}</span><b></b></h3></div>`).join('')}</div></section>`);
-  const B=$$('.bandeja',M);let fim=false;
-  const guarda=(it,b)=>{
-    if(fim)return false;
-    const t=it.dataset.t,dona=B.find(x=>x.dataset.t===t);
-    if(b.dataset.t&&b.dataset.t!==t){treme(b);diz(`“${it.textContent}” não combina com “${$('.item',b).textContent}”.`,'ruim');return false}
-    if(!b.dataset.t&&dona){treme(dona);diz(`Já existe uma caixa com um pedido parecido: “${$('.item',dona).textContent}”.`,'ruim');return false}
-    b.dataset.t=t;it.classList.remove('sel');it.dataset.fixo=1;muda(it,b);
-    const n=$$('.item',b).length;
-    if(n===2){b.classList.add('nome',t);$('h3 span',b).innerHTML=NOME(t);b.setAttribute('aria-label',TIPO[t]);diz(`Você achou um padrão: ${TIPO[t].toLowerCase()}.`,'bom')}
-    else if(n===1){diz('Agora ache outro parecido com este.');toca(520)}else toca(620);
-    if(B.every(x=>x.classList.contains('nome')))completa();
-    return true;
-  };
-  const completa=async()=>{
-    fim=true;await espera(900);diz('Três padrões. O resto encontra o caminho sozinho.','bom');await espera(500);
-    let k=0;for(const it of $$('.solto .item',M)){it.dataset.fixo=1;muda(it,B.find(b=>b.dataset.t===it.dataset.t),650);toca(400+60*k++,.1,.04);await espera(130)}
-    await espera(600);$('.solto',M).hidden=true;
-    await Promise.all(B.map(b=>sobeNum($('h3 b',b),conta(SUP,b.dataset.t))));
-    fecho(`${PED-8} pedidos cabem em 3 grupos.`,`<b>Reconhecimento de padrões:</b> achar semelhanças para reaproveitar soluções. Só 8 pedidos não se parecem com nada, como “Vocês consertam a cafeteira?”. Guarde essa informação.`,'Ficar com o essencial',abstrai,3);
-  };
-  $$('.item',M).forEach(it=>arrasta(it,{alvo:'.bandeja',solta:b=>guarda(it,b),toque:()=>seleciona(it)}));
-  B.forEach(b=>{const f=()=>{const s=$('.sel',M);if(s)guarda(s,b);else if(!fim)diz('Primeiro escolha um pedido.')};b.onclick=f;b.onkeydown=e=>{if(e.target===b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();f()}}});
+/* the same scene for steps 2 to 4: robot on top, pieces, work on the left, the robot's board on the right */
+const cena=(n,h,p,esq,tit,lis)=>poe(`<section class="cena">${FAIXA(n)}${fala(h,'')}${MAO(p)}<div class="obra"><div class="todo">${esq}</div>
+  <div class="quadro cheio" tabindex="0" role="button" aria-label="Lista do robô"><h3>${LISTA(tit)}</h3><ol>${lis}</ol></div></div></section>`);
+const VAGA=(c='')=>`<div class="vaga" tabindex="0" role="button" aria-label="Espaço vazio${c}"></div>`;
+/* fills the tray: each piece can be dragged, or clicked and then placed */
+function traz(l,alvo,solta){
+  $('.pecas',M).replaceChildren(...l.map(([t,n],k)=>{const b=document.createElement('button');b.className='peca';b.innerHTML=t;b.dataset.n=n;
+    arrasta(b,{alvo,solta:d=>solta(b,d),toque:()=>{calma();seleciona(b)}});b.animate([{opacity:0,translate:'0 -14px'},{opacity:1,translate:'0 0'}],{duration:CALMO?1:300,delay:k*60,fill:'backwards'});return b}))}
+const recolhe=()=>{comando('');$$('.pecas .peca',M).forEach(p=>{p.dataset.fixo=1;p.classList.add('some')});setTimeout(()=>{const P=$('.pecas',M);if(P)P.replaceChildren()},CALMO?1:350)};
+const comSel=(f,aviso)=>()=>{const s=$('.sel',M);if(s)f(s);else if(aviso)diz(aviso)};
+const encaixa=(p,v)=>{calma();p.classList.remove('sel');p.dataset.fixo=1;muda(p,v);v.removeAttribute('tabindex');v.removeAttribute('role');v.removeAttribute('aria-label')};
+const errou=(p,m)=>{calma();treme(p);diz(m,'ruim');return false};
+
+/* 2 · patterns: compare three arrivals, then predict the fourth */
+const GENTE=[['1ª pessoa','Vendas'],['2ª pessoa','Design'],['3ª pessoa','Vendas'],['4ª pessoa','Design']],PROG={Vendas:'Planilhas',Design:'Desenho'};
+const LINHA=[['Separar um notebook','Notebook',()=>'1 notebook'],['Instalar os programas','Programas',g=>PROG[g[1]]],['Criar a conta','Conta',g=>'conta '+g[0][0]],['Liberar a pasta da equipe','Pasta',g=>g[1]],['Reservar uma mesa','Mesa',()=>'1 mesa']];
+const MUDOU={1:'Compare a 1ª e a 2ª pessoa: os programas não são os mesmos.',2:'Olhe de novo: cada pessoa tem a sua conta.',3:'Compare a 1ª e a 2ª pessoa: a pasta não é a mesma.'};
+async function padroes(){
+  hora('09:25');pilar(1);
+  cena(2,'Quais tarefas são iguais para todas as pessoas?','Arraste para a lista do robô as duas linhas que não mudam.',
+   `<div class="tab"><div class="lin cab"><b></b>${GENTE.slice(0,3).map(g=>`<span><b>${g[0]}</b>${g[1]}</span>`).join('')}</div>${LINHA.map((l,k)=>`<button class="peca lin" data-k="${k}"><b><i>${l[0]}</i><i>${l[1]}</i></b>${GENTE.slice(0,3).map(g=>`<span>${l[2](g)}</span>`).join('')}</button>`).join('')}</div>`,
+   'Lista do robô','<li></li>'.repeat(5));
+  const Q=$('.quadro',M),L=$$('.quadro li',M),R=$$('.peca.lin',M);let recebe=null;
+  noClique(Q,()=>{const s=$('.sel',M);if(s)recebe(s);else diz(recebe===pega?'Primeiro, clique em uma linha.':'Primeiro, clique em uma peça.')});
+  let ok;const fim=new Promise(r=>ok=r);
+  const pega=p=>{
+    const k=+p.dataset.k;if(MUDOU[k])return errou(p,MUDOU[k]);
+    calma();p.classList.remove('sel');p.dataset.fixo=1;p.classList.add('igual');const li=L[k];li.className='tem';li.innerHTML=IC.bom+`<span>${LINHA[k][0]}</span>`;
+    li.animate([{opacity:0,translate:'-60px 0'},{opacity:1,translate:'0 0'}],{duration:CALMO?1:400,easing:'cubic-bezier(.2,.8,.2,1)'});
+    if($$('.igual',M).length===2)ok();else diz('Isso! Igual para todas. Falta uma.','bom');return false};
+  recebe=pega;chama([Q]);R.forEach(p=>arrasta(p,{alvo:'.quadro',solta:()=>recebe(p),toque:()=>{calma();seleciona(p)}}));
+  await fim;R.forEach(p=>p.dataset.fixo=1);comando('');recebe=()=>false;diz('Estas duas servem para qualquer pessoa, sem mudar nada.','bom');await le(2300);
+
+  hora('09:30');manda('Agora, a 4ª pessoa. Ela é de Design.','Arraste três peças para a lista dela. Duas não servem.');
+  $('.tab',M).classList.add('resto');$('h3>span',Q).textContent='4ª pessoa, de Design';[1,2,3].forEach(k=>{L[k].className='abre';L[k].innerHTML=`<span>${LINHA[k][1]}</span>${VAGA()}`});
+  const PQ={Planilhas:'Planilhas são para Vendas. Quem também é de Design?',Vendas:'Essa pasta é de Vendas. Com quem a 4ª pessoa se parece?'},CASA={Desenho:1,'conta 4':2,Design:3};let n=3,ok2;const fim2=new Promise(r=>ok2=r);
+  const completa=p=>{
+    const t=p.dataset.n;if(PQ[t])return errou(p,PQ[t]);
+    const k=CASA[t];p.textContent=t;encaixa(p,$('.vaga',L[k]));
+    $$('.eco',M).forEach(x=>x.classList.remove('eco'));if(k!==2)$$('span',R[k])[1].classList.add('eco');
+    if(--n)diz(k===2?'Isso! A conta é só dela.':'Isso! Igual à 2ª pessoa, que também é de Design.','bom');else ok2();return true};
+  recebe=completa;traz([['Planilhas','Planilhas'],['Pasta Design','Design'],['Conta 4','conta 4'],['Desenho','Desenho'],['Pasta Vendas','Vendas']],'.quadro',completa);chama($$('.vaga',M));
+  $$('.vaga',M).forEach(v=>noClique(v,comSel(completa,'Primeiro, clique em uma peça.')));
+  await fim2;recolhe();recebe=()=>false;[1,3].forEach(k=>$$('span',R[k])[1].classList.add('eco'));
+  diz('Você completou a lista só olhando as outras.','bom');await le(2500);confete(Q);
+  fecho('Quatro pessoas, a mesma lista.','<b>Reconhecimento de padrões:</b> achar semelhanças para reaproveitar soluções.','Ver o que importa',abstrai,3);
 }
 
-/* 4 · abstraction: three different messages become one card */
-function abstrai(){
-  hora('09:40');pilar(2);
-  /* "0|value*text" = this piece fills field 0 of the card; plain text = just talk */
-  const CAMPO=['O quê','Para quando','Onde'];
-  const R=[['Marina',['Oi, tudo bem?','Aqui é a Marina.','0|Monitor*Preciso de um monitor.','Já tomei três cafés hoje.','2|2º andar*Fico no 2º andar.','1|Quinta-feira*É para quinta-feira.','Beijos!']],['Seu Osvaldo',['Prezados senhores,','0|Teclado*solicito um teclado','1|Sexta-feira*para sexta-feira.','Digitei com dois dedos.','2|Térreo*Trabalho no térreo.','Atenciosamente, Osvaldo.']],['Theo',['geeente','0|Fone*um fone pfv','to no elevador','1|Amanhã*é pra amanhã!!','2|5º andar*to no 5º andar','valeuuu']]];
-  const campos=v=>CAMPO.map((c,k)=>`<span class="campo ${v[k]?'':'vazio'}"><i>${c}</i> <em>${v[k]||''}</em></span>`).join('');
-  poe(`<section class="cena">${fala('Preencha a ficha da Marina.','Clique nas três partes da mensagem que o suporte precisa saber.')}
-  <div class="trio so">${R.map(([n,l],i)=>`<div class="lado"><div class="recado ${i?'espera':''}"><h3>${n}</h3>${l.map(x=>{const m=x.match(/^(\d)\|(.+)\*(.+)$/),g=i?'span':'button';return`<${g} class="pal" ${m?`data-e="${m[1]}" data-v="${m[2]}"`:''}>${m?m[3]:x}</${g}>`}).join('')}</div>${i?'':`<div class="ficha a"><b>${NOME('a')}</b>${campos([])}</div>`}</div>`).join('')}</div></section>`);
-  const L=$$('.lado',M),v=[];
-  const some=b=>{b.classList.add('fora')};
-  const vira=async l=>{ // only the card stays
-    const w=[];$$('.pal[data-e]',l).forEach(p=>w[p.dataset.e]=p.dataset.v);
-    const n=document.createElement('div');n.className='ficha a';n.innerHTML=`<b>${NOME('a')}</b>`+campos(w);l.replaceChildren(n);n.animate([{transform:'rotateY(90deg)'},{transform:'none'}],{duration:CALMO?1:320});toca(700,.15);return n};
-  $$('button.pal',L[0]).forEach(b=>b.onclick=async()=>{
-    if(b.classList.contains('vale')||v.filter(Boolean).length===3)return;
-    if(!b.dataset.e){treme(b);return diz('É simpático, mas não muda o pedido.','ruim')}
-    v[b.dataset.e]=b.dataset.v;b.classList.add('vale');$('.ficha',L[0]).innerHTML=`<b>${NOME('a')}</b>`+campos(v);
-    const n=3-v.filter(Boolean).length;
-    if(n)return diz(n===1?'Isso! Falta uma.':'Isso! Faltam duas.','bom');
-    diz('Ficha completa. O resto era conversa. Veja as outras duas.','bom');$$('.pal:not([data-e])',L[0]).forEach(some);await espera(1200);$('.trio',M).classList.remove('so');const F=[await vira(L[0])];
-    for(const o of L.slice(1)){$('.recado',o).classList.remove('espera');for(const p of $$('.pal',o)){if(p.dataset.e){p.classList.add('vale');toca(520,.06,.04)}else some(p);await espera(170)}await espera(500);F.push(await vira(o));await espera(300)}
-    diz('Três jeitos de falar, a mesma ficha: o quê, para quando e onde.','bom');await espera(2000);
-    const alvo=F[0].getBoundingClientRect();
-    await Promise.all(F.slice(1).map(f=>{const r=f.getBoundingClientRect();return f.animate([{translate:'0 0'},{translate:`${alvo.left-r.left}px ${alvo.top-r.top}px`}],{duration:CALMO?1:600,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'}).finished}));
-    $('.trio',M).innerHTML=[['a','Resposta pronta: como retirar na recepção'],['p','Resposta pronta: link para instalar'],['u','Resposta pronta: link para pedir a liberação']].map(([t,x])=>`<div class="ficha ${t}"><b>${NOME(t)}</b><span>${x}</span></div>`).join('');
-    $$('.ficha',M).slice(1).forEach((f,i)=>f.animate([{opacity:0,transform:'scale(.8)'},{opacity:1,transform:'none'}],{duration:350,delay:i*150,fill:'backwards'}));
-    diz('');fecho(`${PED-8} pedidos, 3 fichas.`,'<b>Abstração:</b> destacar o essencial e deixar os detalhes de lado, como faz o mapa do metrô.','Ensinar o robô',()=>robo(),4);
-  });
+/* 3 · abstraction: which facts change the work, and one list for everybody */
+const FATO=[['Idade','Se a idade fosse outra, qual tarefa mudaria? Nenhuma.'],['Área'],['Transporte','De ônibus ou de carro, as tarefas são as mesmas.'],['Nome'],['Café ou chá','É bom saber, mas não muda nenhuma tarefa.']];
+async function abstrai(){
+  hora('09:35');pilar(2);
+  const U='<u></u>';
+  cena(3,'O que eu preciso saber sobre cada pessoa?','Arraste para a ficha as duas peças que mudam alguma tarefa.',
+   `<div class="fichap" tabindex="0" role="button" aria-label="Ficha da pessoa"><h3>Ficha da pessoa</h3><div class="foto">${IC.c}</div>${VAGA()}${VAGA()}</div>`,'Lista do robô',
+   ['Separar um notebook','Instalar programas de '+U,'Criar a conta de '+U,'Liberar a pasta de '+U,'Reservar uma mesa'].map((t,k)=>`<li class="${t.includes(U)?'abre':'tem'}">${t.includes(U)?`<span>${t.replace(U,'')}</span><u>?</u>`:IC.bom+`<span>${t}</span>`}</li>`).join(''));
+  const F=$('.fichap',M),V=$$('.vaga',F),L=$$('.quadro li',M),pq=Object.fromEntries(FATO.filter(x=>x[1]));let n=2,ok;const fim=new Promise(r=>ok=r);
+  const guarda=p=>{
+    const t=p.dataset.n;if(pq[t])return errou(p,pq[t]);
+    const nome=t.startsWith('Nome');encaixa(p,V[nome?0:1]);if(--n)diz(nome?'Isso! O nome muda a conta. Falta uma.':'Isso! A área muda os programas e a pasta. Falta uma.','bom');else ok();return true};
+  traz(FATO.map(([t])=>[t,t]),'.fichap',guarda);chama(V);noClique(F,comSel(guarda,'Primeiro, clique em uma peça.'));V.forEach(v=>noClique(v,comSel(guarda,'Primeiro, clique em uma peça.')));
+  await fim;recolhe();F.removeAttribute('tabindex');F.removeAttribute('role');diz('Nome e área. O resto não muda nenhuma tarefa.','bom');await le(2300);
+
+  hora('09:40');manda('Faça a lista servir para qualquer pessoa.','Arraste três peças para os espaços da lista. Duas não servem.');
+  [1,2,3].forEach(k=>$('u',L[k]).outerHTML=VAGA());let m=3,ok2;const fim2=new Promise(r=>ok2=r);
+  const poeEm=(p,v)=>{
+    if(!v){diz('Escolha um dos espaços da lista.');return false}
+    const t=p.dataset.n,k=L.indexOf(v.closest('li'));if($('.peca',v))return false;
+    if(t==='1ª pessoa')return errou(p,'Com “1ª pessoa” aqui, a lista só serve para ela.');
+    if(t==='Vendas')return errou(p,'Com “Vendas” aqui, a lista não serve para quem é de Design.');
+    if(t==='nome'&&k!==2)return errou(p,`${k===1?'Os programas mudam':'A pasta muda'} com a área, não com o nome.`);
+    if(t==='área'&&k===2)return errou(p,'A 1ª e a 3ª pessoa são de Vendas. Teriam a mesma conta?');
+    encaixa(p,v);if(--m)diz(m===1?'Isso! Falta um espaço.':'Isso! Faltam dois espaços.','bom');else ok2();return true};
+  const X=$$('.quadro .vaga',M);await espera(400);
+  traz([['1ª pessoa','1ª pessoa'],['<b>área</b>','área'],['<b>nome</b>','nome'],['Vendas','Vendas'],['<b>área</b>','área']],'.vaga',poeEm);chama(X);
+  X.forEach(v=>noClique(v,()=>{const s=$('.sel',M);if(s)poeEm(s,v);else diz('Primeiro, clique em uma peça.')}));noClique($('.quadro',M),comSel(p=>poeEm(p,null),'Primeiro, clique em uma peça.'));
+  await fim2;recolhe();hora('09:43');diz('Troque a ficha, e a lista se ajusta sozinha.','bom');await le(1400);
+  /* the payoff: other people go through the same list */
+  const f=$$('.peca',F),q=X.map(v=>$('.peca',v)),pisca=e=>e.animate([{opacity:0,translate:'0 8px'},{opacity:1,translate:'0 0'}],{duration:CALMO?1:300});
+  for(const g of [...GENTE.slice(1),null]){
+    f[0].innerHTML=g?`Nome: ${g[0]}`:'Nome';f[1].innerHTML=g?`Área: ${g[1]}`:'Área';f.forEach(pisca);toca(520,.08,.04);await espera(350);
+    q.forEach((e,i)=>{e.innerHTML=g?(i===1?g[0]:g[1]):i===1?'<b>nome</b>':'<b>área</b>';pisca(e)});toca(660,.1,.04);await le(g?1250:600)}
+  confete($('.quadro',M));
+  fecho('30 pessoas, uma lista só.','<b>Abstração:</b> ficar com o essencial e deixar os detalhes de lado, como faz o mapa do metrô.','Ensinar o robô',algoritmo,4);
 }
 
-/* 5 · algorithm: build the robot */
-const BL={R:'Receber a próxima mensagem',S:'Separar a mensagem em pedidos',I:'Identificar o tipo de cada pedido',E:'Se existe resposta pronta, enviar',P:'Se não existe, chamar uma pessoa',X:'Mandar a mesma resposta para todos'};
-let prog=[null,null,null,null,null];
-function robo(aviso){
+/* 4 · algorithm: the order matters because one step needs the result of another */
+IC.f=ic('<path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>');
+IC.c=ic('<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>');
+IC.m=ic('<path d="M2 9h20M5 9v11M19 9v11M12 9v6h7"/>');
+const PASSO={F:'Ler a ficha da pessoa',N:'Separar um notebook',I:'Instalar programas da área',C:'Criar a conta com o nome',P:'Liberar a pasta da área',M:'Reservar uma mesa'};
+const PRECISA={I:[['F','Quais programas? Ainda não li a ficha.'],['N','Instalar onde? Ainda não separei o notebook.']],C:[['F','Conta com qual nome? Ainda não li a ficha.']],P:[['F','Qual pasta? Ainda não li a ficha.'],['C','Liberar para qual conta? Ela ainda não existe.']]};
+const PEDE=(k,feitos)=>(PRECISA[k]||[]).find(([d])=>!feitos.includes(d));
+async function algoritmo(){
   hora('09:45');pilar(3);
-  poe(`<section class="cena">${fala('Monte o meu passo a passo.','Clique nos blocos na ordem certa, ou arraste. Um deles não ajuda.')}
-  <div class="oficina"><div><h3>Blocos</h3><div class="banco"></div></div><div><h3>Passo a passo do robô</h3><ol class="vagas">${prog.map((_,i)=>`<li>${i+1}<div class="vaga" data-i="${i}"></div></li>`).join('')}</ol>
-  <div class="liga"><button class="pri">${IC.liga}Ligar o robô</button></div></div></div></section>`);
-  const banco=$('.banco',M),V=$$('.vaga',M),no={};
-  const poeEm=(b,v)=>{ // moving into an occupied slot swaps the two
-    const k=b.dataset.k,i=+v.dataset.i,de=prog.indexOf(k),la=prog[i];if(la===k)return false;
-    if(de>=0)prog[de]=la&&de>=0?la:null;prog[i]=k;
-    if(la){if(de>=0)muda(no[la],V[de],260);else muda(no[la],banco,260)}
-    muda(b,v,260);b.classList.remove('sel');toca(480+60*i,.08);ligavel();diz('');return true};
-  const tira=b=>{const i=prog.indexOf(b.dataset.k);if(i>=0)prog[i]=null;muda(b,banco,260);toca(300,.06);ligavel()};
-  const ligavel=()=>$('.liga .pri',M).disabled=!prog.some(Boolean);
-  for(const k of 'EXSRPI'){
-    const b=document.createElement('button');b.className='bloco';b.dataset.k=k;b.textContent=BL[k];no[k]=b;
-    (prog.includes(k)?V[prog.indexOf(k)]:banco).append(b);
-    arrasta(b,{alvo:'.vaga,.banco',solta:d=>d.classList.contains('banco')?(prog.includes(k)?(tira(b),true):false):poeEm(b,d),
-      toque:()=>{if(prog.includes(k))return tira(b);const l=prog.indexOf(null);if(l<0)return diz('O robô só guarda 5 passos. Tire um para trocar.','ruim');poeEm(b,V[l])}});
-  }
-  ligavel();if(aviso)diz(aviso,'ruim');
-  $('.liga .pri',M).onclick=()=>{const m=avalia(prog);roda({lista:SUP,modo:m,nomes:TIPO,texto:'Valeu!',dur:8.5,depois:m==='ok'?final:()=>robo(LAUDO[m][2])})};
-}
-function avalia(p){
-  const i=k=>p.indexOf(k),tem=k=>i(k)>=0,q=p.filter(Boolean);
-  if(q[0]!=='R')return'trava';
-  if(tem('X'))return'igual';
-  if(!tem('E')&&!tem('P'))return'nada';
-  if(!tem('E')||(tem('P')&&i('P')<i('E')))return'gente';
-  if(!tem('I')||i('I')>i('E'))return'chute';
-  if(!tem('S')||i('S')>i('I'))return'metade';
-  if(!tem('P'))return'raro';
-  return'ok';
-}
-const LAUDO={
- trava:['O robô travou.','Ele tentou trabalhar sem ter nenhuma mensagem nas mãos.','O que o robô precisa ter antes de qualquer outra coisa?'],
- igual:['Todo mundo recebeu a mesma resposta.','Quem queria abrir uma pasta foi mandado buscar um mouse na recepção.','Um dos blocos ignora o que a pessoa pediu. Tire esse.'],
- nada:['O robô leu tudo e não respondeu ninguém.','Falta dizer o que fazer com cada pedido.','O robô já lê os pedidos. E depois?'],
- gente:['Tudo foi parar na mão das pessoas.','O robô chamou alguém antes de procurar uma resposta pronta.','Quando vale a pena chamar uma pessoa? Antes ou depois de procurar a resposta pronta?'],
- chute:['O robô respondeu no chute.','Ele enviou a resposta sem saber o tipo do pedido.','O que o robô precisa descobrir antes de escolher a resposta?'],
- metade:['Quem fez três pedidos recebeu uma resposta só.','O robô tratou a mensagem inteira como um pedido.','Lembre do corte com a tesoura. Em que momento ele entra?'],
- raro:['Os pedidos diferentes ficaram sem ninguém.','Lembra da cafeteira? O robô não sabia o que fazer com os 8 pedidos que não se parecem com nada.','O que o robô faz quando não existe resposta pronta?']};
-
-/* the run: every dot is a message; it splits, gets its color and lands in its box */
-const COR={a:'#052FD3',p:'#9E89DC',u:'#0C0C0E',h:'#0C0C0E'};
-function roda({lista,modo,nomes,texto,dur,depois}){
-  const ok=modo==='ok',L=ok?lista:lista.slice(0,60),r=sorteio(9);if(!ok)dur=modo==='trava'?2.4:4.2;if(CALMO)dur/=2;
-  const d=document.createElement('div');d.id='pista';d.innerHTML=`<div class="arena"><canvas aria-hidden="true"></canvas><div class="placar"><b>0</b><span>de ${lista.length} mensagens</span></div></div>`;scrollTo(0,0);d.style.top=$('header').offsetHeight+'px';d.append($('.pe').cloneNode(true));M.append(d);
-  const c=$('canvas',d),g=c.getContext('2d'),placar=$('.placar b',d);let W,H,pe;
-  const mede=()=>{const q=Math.min(2,devicePixelRatio||1);W=c.clientWidth;H=c.clientHeight;c.width=W*q;c.height=H*q;g.setTransform(q,0,0,q,0,0);pe=W<700};mede();addEventListener('resize',mede);
-  const xy=(u,v)=>pe?[v*W,u*H]:[u*W,v*H];
-  const O=['a','p','u','h'],pt=[];
-  L.forEach((ped,i)=>{const t0=.5+dur*Math.sqrt(i/L.length),bx=r(),by=r();
-    ped.forEach((t,j)=>{let cx=t,cai=false;
-      if(modo==='igual'){cx='a'}else if(modo==='gente')cx='h';else if(modo==='nada')cai=true;else if(modo==='chute')cx=O[Math.floor(r()*3)];else if(modo==='metade')cai=j>0;else if(modo==='raro')cai=t==='h';
-      pt.push({i,t,j,n:ped.length,t0:t0+j*.05,bx,by,cx,cai,rz:r(),ry:r()})})});
-  const cheio={a:0,p:0,u:0,h:0};pt.forEach(p=>{if(!p.cai)p.k=cheio[p.cx]++});
-  const maior=Math.max(...Object.values(cheio),conta(lista,'a'));
-  const caixa=t=>{const n=O.indexOf(t);if(pe){const w=W/4-10;return[n*W/4+5,H*.62,w,H*.2]}const h=H*.19;return[W*.77,H*(.09+n*.215),W*.2,h]};
-  const S1=.36,S2=.56,A=.75,Bt=.45,Ct=.8,TOT=A+Bt+Ct,ez=k=>k<.5?2*k*k:1-(-2*k+2)**2/2,mix=(a,b,k)=>a+(b-a)*k;
-  const casa=p=>{const [x,y,w,h]=caixa(p.cx),e=Math.min(13,Math.sqrt(w*(h-46)/maior)),q=Math.max(1,Math.floor((w-12)/e));return[x+8+e/2+(p.k%q)*e,y+h-6-e/2-Math.floor(p.k/q)*e]};
-  const pos=(p,t)=>{
-    const o=xy((pe?.12:.05)+(pe?.13:.17)*p.bx,.36+.32*p.by);
-    if(modo==='trava'){const f=CALMO?0:Math.max(0,Math.sin((t+p.bx)*7));return[mix(o[0],xy(S1,.5)[0],f*.12),mix(o[1],xy(S1,.5)[1],f*.12),0]}
-    let k=t-p.t0;if(k<=0)return[...o,0];
-    const s=xy(S1,.5),z=xy(S2,.5+(p.j-(p.n-1)/2)*(pe?.1:.07));
-    if(k<A){k=ez(k/A);return[mix(o[0],s[0],k),mix(o[1],s[1],k),0]}k-=A;
-    if(k<Bt){k=ez(k/Bt);return[mix(s[0],z[0],k),mix(s[1],z[1],k),k>.8?1:0]}k-=Bt;
-    if(p.cai){const q=Math.min(1,k/.9);return[z[0]+(p.rz-.5)*W*.16*q,mix(z[1],H*(pe?.58:.66)-p.ry*22,q*q),2]}
-    const f=casa(p),q=ez(Math.min(1,k/Ct));return[mix(z[0],f[0],q),mix(z[1],f[1],q)-Math.sin(q*Math.PI)*26,1]};
-  const forma=(x,y,t,R)=>{g.beginPath();if(t==='p')g.rect(x-R*.88,y-R*.88,R*1.76,R*1.76);else if(t==='u'){g.moveTo(x,y-R*1.15);g.lineTo(x+R*1.1,y+R*.85);g.lineTo(x-R*1.1,y+R*.85)}else if(t==='h'){g.moveTo(x,y-R*1.3);g.lineTo(x+R*1.3,y);g.lineTo(x,y+R*1.3);g.lineTo(x-R*1.3,y);g.closePath();g.strokeStyle=COR.h;g.lineWidth=1.8;return g.stroke()}else g.arc(x,y,R,0,7);g.fill()};
-  const F="'Encode Sans SC','Encode Sans',sans-serif";
-  const posto=(u,txt,on)=>{const [x,y]=xy(u,.5),f=pe?14:18;g.strokeStyle=on?'#1F53E5':'#BDBFC7';g.lineWidth=2;g.setLineDash(on?[]:[5,6]);const w=pe?W*.3:14,h=pe?14:H*.3;g.strokeRect(x-w/2,y-h/2,w,h);g.setLineDash([]);if(!on)return;g.fillStyle='#0C0C0E';g.font=`600 ${f}px ${F}`;g.textAlign=pe?'left':'center';g.fillText(txt,pe?x+w/2+10:x,pe?y+5:y-h/2-14)};
-  /* final figure: the dots leave the boxes and write */
-  let alvo=null,ini=0;
-  const escreve=()=>{
-    const o=document.createElement('canvas');o.width=W;o.height=H;const q=o.getContext('2d',{willReadFrequently:true});let f=Math.min(H*.62,W*.9);q.textAlign='center';q.textBaseline='middle';
-    do{f*=.96;q.font=`600 ${f}px ${F}`}while(q.measureText(texto).width>W*.8);
-    q.fillText(texto,W/2,H*.4);const px=q.getImageData(0,0,W,H).data;let l=[],e=5;
-    do{e+=.5;l=[];for(let y=e/2;y<H;y+=e)for(let x=e/2;x<W;x+=e)if(px[(Math.floor(y)*W+Math.floor(x))*4+3]>140)l.push([x,y])}while(l.length>620);
-    for(let i=l.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[l[i],l[j]]=[l[j],l[i]]}
-    alvo=l.map((a,i)=>{const p=pt[i%pt.length];return{a,p,de:casa(p),s:r()*.7}});alvo.e=e};
-  const passos=prog;
-  let t=0,ant=performance.now(),vivo=true,fimOk=false,ult=-1;
-  const quadro=agora=>{
-    if(!vivo||!d.isConnected){removeEventListener('resize',mede);return}
-    t+=Math.min(.05,(agora-ant)/1000);ant=agora;
-    if(CALMO)g.clearRect(0,0,W,H);g.globalCompositeOperation='destination-out';g.fillStyle='rgba(0,0,0,.5)';g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over';
-    const kf=alvo?Math.min(1,(t-ini)/.6):0;
-    if(kf<1){g.globalAlpha=1-kf;
-      posto(S1,'Separar',passos.includes('S'));posto(S2,'Identificar',passos.includes('I'));
-      O.forEach(b=>{const [x,y,w,h]=caixa(b);g.strokeStyle=COR[b];g.lineWidth=2;g.strokeRect(x,y,w,h);g.fillStyle='#0C0C0E';g.textAlign='left';g.font=`600 ${pe?14:18}px ${F}`;g.fillText(nomes[b],x+(pe?2:10),pe?y-8:y+22,pe?w:w-20)});g.globalAlpha=1}
-    if(!alvo){
-      let feitas=new Set(),pend=new Set();
-      for(const p of pt){const [x,y,e]=pos(p,t);g.fillStyle=e===0?'#868998':COR[p.t];g.globalAlpha=e===2?.75:1;forma(x,y,e?p.t:'a',e===0?(pe?4:5):(pe?3.4:4.8));(modo!=='trava'&&!p.cai&&t>p.t0+TOT)?feitas.add(p.i):pend.add(p.i)}g.globalAlpha=1;
-      const n=[...feitas].filter(i=>!pend.has(i)).length;if(n!==ult){placar.textContent=n;if(n%3===0)toca(300+n*3,.05,.02);ult=n}
-      if(!fimOk&&t>.5+dur+TOT+.5){fimOk=true;if(ok&&!CALMO){escreve();$('.placar',d).hidden=true;ini=t;setTimeout(festa,500)}else laudo()}
-    }else{
-      let pronto=true;const R=Math.max(2.4,alvo.e*.4);
-      for(const q of alvo){let k=(t-ini-q.s)/1.1;if(k<1)pronto=false;k=ez(Math.max(0,Math.min(1,k)));g.fillStyle=COR[q.p.t];const s=k===1?Math.sin(t*2+q.a[0]*.02)*1.4:0;forma(mix(q.de[0],q.a[0],k),mix(q.de[1],q.a[1],k)+s,q.p.t,mix(4.8,R,k))}
-      if(pronto&&!d.dataset.l){d.dataset.l=1;solta($('.arena',d));laudo()}
-    }
-    requestAnimationFrame(quadro)};
-  const laudo=()=>{
-    const b=document.createElement('div');b.className='laudo'+(alvo?'':' lado');b.setAttribute('role','status');
-    const [h,x]=ok?['200 mensagens atendidas pelo robô que você montou.',`${naMao?`Na mão, você tinha respondido ${naMao}.`:'Na mão, nenhuma tinha saído.'} Os 8 pedidos diferentes, como o da cafeteira, foram para uma pessoa.`]:LAUDO[modo];
-    b.innerHTML=`${ROBO(ok?'feliz':'triste')}<div><h2 tabindex="-1">${h}</h2><p>${x}</p></div><button class="pri${ok?' segue':''}">${ok?SEG('Continuar'):'Ajustar o robô'}</button>`;$('.arena',d).append(b);if(!ok)ruim();
-    $('.pri',b).focus({preventScroll:true});$('.pri',b).onclick=()=>{vivo=false;d.remove();depois()}};
-  requestAnimationFrame(quadro);
+  cena(4,'Em que ordem eu faço tudo?','Arraste os passos para a lista do robô, do primeiro ao último.',`<div class="monte">${'<div class="lugar"></div>'.repeat(6)}</div>`,'Lista do robô',[1,2,3,4,5,6].map(i=>`<li class="abre"><b>${i}</b>${VAGA(' '+i)}</li>`).join(''));
+  const T=$('.todo',M),Q=$('.quadro',M),L=$$('.quadro li',M),V=$$('.vaga',M),lugar=$$('.lugar',M);let rodando=false;
+  Q.classList.add('seis');const B=document.createElement('button');B.className='pri ligar';B.innerHTML=IC.liga+'Ligar o robô';
+  const limpa=()=>L.forEach(l=>l.classList.remove('agora','falha','foi'));
+  const poeEm=(p,v)=>{ // moving into an occupied slot swaps the two
+    if(rodando)return false;calma();if(!v)v=V.find(x=>!$('.peca',x));if(!v||p.parentNode===v)return false;
+    const de=p.parentNode,o=$('.peca',v);p.classList.remove('sel');limpa();if(o)muda(o,de,260);muda(p,v,260);toca(480+60*V.indexOf(v),.08);diz('');
+    const n=V.filter(x=>$('.peca',x)).length;if(n===6&&!B.isConnected){$('.pecas',M).append(B);chama(V);calma();B.classList.add('isca');comando('Agora, ligue o robô. Para trocar dois passos, arraste um sobre o outro.')}return true};
+  [...'PNCMIF'].forEach((k,i)=>{const b=document.createElement('button');b.className='peca';b.dataset.k=k;b.textContent=PASSO[k];lugar[i].append(b);
+    arrasta(b,{alvo:'.vaga,.quadro',solta:d=>poeEm(b,d.matches('.vaga')?d:null),toque:()=>{if(rodando)return;const s=$('.sel',M);if(s&&s!==b&&b.closest('.vaga'))return poeEm(s,b.parentNode);calma();seleciona(b)}})});
+  V.forEach(v=>noClique(v,()=>{const s=$('.sel',M);if(s)poeEm(s,v);else if(!rodando)diz('Primeiro, clique em um passo.')}));noClique(Q,comSel(p=>poeEm(p,null)));chama(V.slice(0,1));
+  /* the result of each step, in the same drawing of the first step */
+  const palco=()=>{T.innerHTML=`<div class="palco"><h3>Ficha fechada</h3><div class="feitos">${[['N',IC.a,'Notebook'],['I',IC.p,'Programas'],['C',IC.c,'Conta'],['P',IC.f,'Pasta'],['M',IC.m,'Mesa']].map(([k,i,t])=>`<div data-r="${k}">${i}<span>${t}</span></div>`).join('')}</div></div>`};
+  await new Promise(certo=>B.onclick=async()=>{
+    if(rodando)return;rodando=true;B.disabled=true;$$('.sel',M).forEach(x=>x.classList.remove('sel'));limpa();calma();palco();manda('Vou testar com a 2ª pessoa.','');
+    const ordem=V.map(v=>$('.peca',v).dataset.k),feitos=[];await espera(900);
+    for(const [i,k] of ordem.entries()){
+      L[i].classList.add('agora');await espera(550);const falta=PEDE(k,feitos),r=$(`[data-r=${k}]`,T);
+      if(falta){L[i].classList.replace('agora','falha');if(r){r.classList.add('falha');treme(r)}manda(`Parei no passo ${i+1}.`,'Mude a ordem: arraste um passo sobre o outro. Depois, ligue de novo.');diz(falta[1],'ruim');rodando=false;B.disabled=false;return}
+      feitos.push(k);if(r)r.classList.add('ok');else{$('.palco h3',T).textContent='2ª pessoa, de Design';$('.palco',T).classList.add('lida')}
+      toca(420+70*i,.12);await espera(400);L[i].classList.replace('agora','foi')}
+    certo()});
+  confete(T);hora('09:50');diz('Tudo pronto para a 2ª pessoa. A ordem funciona.','bom');await le(2200);
+  /* 30 cards, one after the other: the first two are ready */
+  B.remove();V.forEach(v=>$('.peca',v).dataset.fixo=1);manda('Agora, a mesma lista para cada pessoa.','');
+  T.innerHTML=`<div class="turma"><h3><b>2</b> de 30 pessoas prontas</h3><div aria-hidden="true">${`<i>${'<s></s>'.repeat(5)}</i>`.repeat(30)}</div></div>`;
+  const G=$$('.turma i',T),conta=$('.turma h3 b',T);G.slice(0,2).forEach(g=>g.classList.add('ok'));await le(1200);
+  for(let i=2;i<30;i++){G[i].classList.add('ok');conta.textContent=i+1;hora('09:'+String(50+Math.floor(i/3.4)).padStart(2,'0'));if(i%2)toca(320+i*14,.06,.03);await espera(i<6?420:170)}
+  await espera(500);confete(T);
+  fecho('30 pessoas prontas antes das 10h.','<b>Algoritmo:</b> passos claros, na ordem certa, do começo ao fim. Outras ordens também funcionam: a mesa pode vir em qualquer momento.','Ver o que você fez',final);
 }
 
-function solta(d){ // thank-you bubbles go up behind the word
-  [[4,6,'a'],[17,9,'p'],[33,5,'u'],[48,8,'a'],[62,5.5,'p'],[74,10,'u'],[88,7,'a']].forEach(([x,q,t],k)=>{
-    d.insertAdjacentHTML('beforeend',BAL(t,`--d:${q}rem;--x:${x}%`,'solta'));const b=d.lastChild;
-    b.animate([{transform:'translateY(0)'},{transform:`translate(${k%2?30:-30}px,-${innerHeight+700}px)`}],{duration:4200+k%3*700,delay:k*160,easing:'cubic-bezier(.3,.1,.6,1)'}).onfinish=()=>b.remove()});
-}
-
-/* 6 · end */
+/* end */
 function final(){
   hora('10:00');pilar(4);
-  poe(`<section class="cena final">${fala('10h. Dá tempo de um café.','Você respondeu todo mundo com quatro passos.')}
-  <div class="fim"><ol><li><b>Decomposição</b>Você cortou uma mensagem comprida em pedidos simples.</li><li><b>Reconhecimento de padrões</b>Você viu que centenas de pedidos cabiam em 3 grupos.</li><li><b>Abstração</b>Você tirou de uma mensagem cheia de conversa só o que o suporte precisava saber.</li><li><b>Algoritmo</b>Você deu ao robô passos claros, na ordem certa.</li></ol>
-  <div class="prova"><div><h3><b>${naMao}</b>na mão</h3><div class="pontos" aria-hidden="true">${'<i class="a"></i>'.repeat(naMao)}</div></div><div><h3><b>200</b>com o robô</h3><div class="pontos" aria-hidden="true">${'<i class="a"></i>'.repeat(200)}</div></div></div></div>
-  <p class="pergunta">E na sua semana, o que chega repetido toda segunda-feira?</p><div><button>Refazer o desafio</button></div></section>`);
-  cara('feliz');$('.cena button',M).onclick=()=>{prog=[null,null,null,null,null];abre()};
+  poe(`<section class="cena final">${fala('10h. Dá tempo de um café.','O robô só executou. Quem pensou foi você.')}
+  <ol class="fim"><li><h3>Decomposição</h3>Você dividiu até cada parte ser uma tarefa só.</li><li><h3>Reconhecimento de padrões</h3>Você viu o que se repete e usou isso na 4ª pessoa.</li><li><h3>Abstração</h3>Você ficou só com o nome e a área, e bastou.</li><li><h3>Algoritmo</h3>Você pôs os passos em ordem: um depende do outro.</li></ol>
+  <p class="pergunta">E na sua semana, qual tarefa grande você dividiria primeiro?</p><div><button>Refazer o desafio</button></div></section>`);
+  cara('feliz');$('.cena>div>button',M).onclick=abre;
 }
 abre();
 </script>
