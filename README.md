@@ -11,5 +11,5 @@ https://cursos.alura.com.br/course/computacao-fundamentos-computacao-pensamento-
   Abra em https://alura-cursos.github.io/4796-pensamento-computacional/decisao/
 - `segunda-9h/`: desafio interativo "Segunda-feira, 9h" (aula 2), sobre decomposição, padrões, abstração e algoritmo.
   Abra em https://alura-cursos.github.io/4796-pensamento-computacional/segunda-9h/
-- `sexta-18h/`: desafio interativo "Sexta-feira, 18h" (aula 4), sobre funções, parâmetro e retorno.
+- `sexta-18h/`: desafio interativo "Sexta-feira, 18h" (aula 4), sobre funções: parâmetro, chamada e mudança num lugar só.
   Abra em https://alura-cursos.github.io/4796-pensamento-computacional/sexta-18h/

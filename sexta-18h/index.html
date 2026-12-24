@@ -267,7 +267,7 @@ body.noite{background:#0C0C0E;color:#fff;--s1:#5F8BEC;--s3:#fff;--papel:#1B1C21;
 .dir{display:grid;gap:1rem}
 .num{display:flex;gap:1.6rem;align-items:flex-end}.num div{font-size:1.125rem}.num b{display:block;font:300 4.2rem/1 var(--tit);color:#fff}
 .num .dan{width:7.5rem;margin-left:auto}
-.par{width:100%;border-collapse:collapse;font-size:1.0625rem}.par th{font-weight:500;text-align:left;color:#CDCFD5;font-size:1rem}.par td,.par th{padding:.45rem .5rem .45rem 0;border-bottom:1px solid #545763}
+.par{width:100%;border-collapse:collapse;font-size:1.0625rem}.par th{font-weight:500;text-align:left;color:#CDCFD5;font-size:1rem}.par td,.par th{padding:.38rem .5rem .38rem 0;border-bottom:1px solid #545763}
 .bts{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
 .bts .sec{background:none;color:#fff;border-color:#fff}.bts .sec[aria-pressed=true]{background:#fff;color:#0C0C0E}
 .noite .cena>h2,.titl{font-size:clamp(1.7rem,3.2vw,2.5rem);font-weight:300}
@@ -308,14 +308,12 @@ body.noite{background:#0C0C0E;color:#fff;--s1:#5F8BEC;--s3:#fff;--papel:#1B1C21;
 .tr.fila{opacity:.4}.pc.soa{background:var(--lilas1);outline:.2rem solid var(--lilas)}.pri:disabled{opacity:.4;cursor:default}
 .tok span{text-align:left;line-height:1.2}.tok small{display:block;font-size:.9375rem;color:#555864}.pega .solta4 .tok{min-height:4.6rem;padding:.5rem 1.4rem}
 
-/* m: the variable that receives what the function returns */
-.cxm{position:absolute;left:calc(100% + 1.1rem);top:50%;margin-top:-4rem;width:8.4rem;height:8rem;border:2px dashed #868998;background:var(--papel);display:grid;grid-template-rows:auto 1fr;padding:.6rem .8rem .8rem}
-.cxm code{font-size:1.375rem;font-weight:500}.den{display:grid;align-content:center;color:var(--erro);font-weight:500;text-align:center}.den .ns{height:3rem;gap:.2rem}.den .ns i{height:.55rem;margin-bottom:calc(var(--h)*2.3rem)}
-.cxm.nada{border-color:var(--erro)}.cxm.tem{border:2px solid var(--azul)}
+
+
+
 .cham{font:400 1.25rem var(--mono);width:100%;text-align:center}.cham em{font-style:normal;background:var(--lilas);padding:0 .3em}
 .pega .nome em{min-width:3.2em;text-align:center;display:inline-block}
-@media(min-width:861px){.pega .bancada{padding-right:9.5rem}}
-@media(max-width:860px){.cxm{position:static;margin:.6rem 0 0;width:100%;height:4rem;grid-template:1fr/auto 1fr;align-items:center;gap:1rem;padding:.4rem .9rem}.den{justify-self:center}.den .ns{width:8rem;height:2.2rem}.den .ns i{height:.45rem;margin-bottom:calc(var(--h)*1.6rem)}.cham{font-size:1.125rem}.pega .solta4{gap:.5rem}}
+@media(max-width:860px){.cham{font-size:1.125rem}.pega .solta4{gap:.5rem}}
 
 /* first scene: 4 slots, in the place of the function */
 .cx4{min-width:27rem;padding:1rem 1.3rem 1.2rem;display:grid;gap:.8rem;background:#fff;border:1.5px solid var(--risco)}.cx4 .nome{font:500 1.125rem 'Roboto Flex',sans-serif;min-height:1.9rem;display:flex;align-items:center}
@@ -325,28 +323,51 @@ body.noite{background:#0C0C0E;color:#fff;--s1:#5F8BEC;--s3:#fff;--papel:#1B1C21;
 /* the notes, by name */
 .notas{height:6.4rem}.notas i{height:3.6rem;margin-bottom:calc(var(--k)*2.6rem);background:none;border:2px dashed var(--lilas);color:var(--lilas);font:400 1rem/1.2 var(--mono);text-align:center;display:grid;place-content:center}
 .notas i.on{background:#fff;border:2px solid #fff;color:#0C0C0E;font:600 1.375rem var(--tit)}.notas i.on:first-child{background:var(--lilas);border-color:var(--lilas)}
-.den .ns{height:4.4rem;gap:.1rem;color:var(--preto)}.den .ns i{background:none;height:auto;font:600 1.0625rem/1.1 var(--tit);margin-bottom:calc(var(--h)*3rem)}.den .ns .ag{color:var(--azul);transform:scale(1.35)}
-@media(max-width:860px){.notas{height:5.2rem;gap:.4rem}.notas i{height:3.1rem;margin-bottom:calc(var(--k)*2rem);font-size:.9375rem}.notas i.on{font-size:1.25rem}.den .ns{width:11rem;height:2.9rem}.den .ns i{margin-bottom:calc(var(--h)*1.5rem)}}
 
-/* party scene: tray and function, side by side like the others */
-.mexe{display:grid;grid-template-columns:11rem auto;gap:1.2rem;align-items:center;justify-content:start}.show .solta4,.pega.show .solta4{width:11rem;min-height:0;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:.5rem}
-.show .solta4 .cart{justify-content:flex-start;min-height:3.2rem}.noite .solta4 .cart{color:#0C0C0E;--s1:#052FD3;--s3:#0C0C0E}
-.show .balao{align-items:flex-start}.show .balao .segue{margin-top:.8rem}
-@media(min-width:861px){.show.pega .balao{min-height:12.6rem}}
-@media(max-width:860px){.mexe{grid-template-columns:1fr;gap:.8rem}.show .solta4,.pega.show .solta4{width:100%;flex-direction:row;justify-content:center;min-height:3.2rem}.show.pega .balao{min-height:14rem}.pega .balao:has(.segue) .sub{display:block}}
+@media(max-width:860px){.notas{height:5.2rem;gap:.4rem}.notas i{height:3.1rem;margin-bottom:calc(var(--k)*2rem);font-size:.9375rem}.notas i.on{font-size:1.25rem}}
+
+/* the swap: before and now, side by side, right above the 16 calls */
+.cena:has(.cmp){padding-bottom:.3rem}@media(min-width:861px){.cena:has(.cmp) .balao{padding-top:.7rem;padding-bottom:.8rem}}.cmp{display:flex;gap:.6rem;min-height:2.6rem}.cmp button{display:inline-flex;align-items:center;gap:.6rem;min-height:2.6rem;padding:.3rem 1rem;color:var(--preto);border-color:var(--preto)}
+.cmp button:hover{background:var(--lilas1)}.cmp button[aria-pressed=true]{background:var(--lilas1);outline:.2rem solid var(--lilas)}.cmp .fs{width:1.3rem;flex:none}.cmp .ic{fill:currentColor;width:1.1rem;height:1.1rem}
+.pista .cap:has(.cmp){align-items:center;gap:.6rem 1rem;flex-wrap:wrap}.qt{font-variant-numeric:tabular-nums}
+.jan .pc.alvo{outline:.25rem solid var(--lilas);outline-offset:.2rem;animation:isca2 1.2s ease-in-out 5}@keyframes isca2{50%{outline-color:transparent}}
+.jan .pc.mudou{outline:.3rem solid var(--lilas);outline-offset:.12rem}.jan .pc.mudou.soa{background:var(--lilas1)}.pega .solta4.gasto button{pointer-events:none}
+.balao.olha .segue{visibility:hidden}
+@media(max-width:860px){.cmp{flex:1 0 100%;gap:.4rem}.cmp button{flex:1;justify-content:center;font-size:.9375rem;padding:.2rem .3rem;gap:.35rem;white-space:nowrap}.cena:has(.cmp){gap:.8rem}.cena:has(.cmp) .cart:nth-child(n+4){display:none}.cena:has(.cmp) .solta4{min-height:3.2rem;flex-wrap:nowrap}.cena:has(.cmp) .cart{flex:1 1 auto;justify-content:center;padding:.3rem .4rem;gap:.35rem}.pega:has(.cmp) .balao{min-height:12.9rem}.cena:has(.cmp) .balao .segue{min-height:2.8rem}.pega .balao:has(.segue) .sub{display:block}}
+
+/* the party */
+.show.fim .balao{align-items:center;min-height:14rem}.show.fim .pal{margin-bottom:1.2rem}.show.fim .pista{position:relative;z-index:2}
+@media(max-width:860px){.show.fim .balao{min-height:0}}
 
 /* party scene: the 16 calls, big enough to see the swap */
-.trilho.grande{grid-template-columns:repeat(8,1fr);gap:.4rem .5rem}.grande .tr{min-height:2.7rem;padding:.3rem .5rem;isolation:isolate}.grande .hs{position:relative;gap:.4rem;align-items:center;justify-items:center}.grande .fs{width:1.55rem}
-.grande .hs::after{content:'';position:absolute;inset:-.22rem auto -.22rem calc((100% + .4rem)/4*var(--k) - .15rem);width:calc((100% - 1.2rem)/4 + .3rem);background:var(--lilas);opacity:0;z-index:-1;transition:opacity .15s}
+.trilho.grande{grid-template-columns:repeat(8,1fr);gap:.4rem .5rem}.grande .tr{min-height:2.7rem;padding:.3rem .5rem;isolation:isolate}.grande .hs{position:relative;gap:.4rem;align-items:center;justify-items:center}.grande .fs{width:min(1.4rem,100%)}
+.grande .hs::after{content:'';position:absolute;inset:-.22rem auto -.22rem calc((100% + .4rem)/4*var(--k) - .15rem);width:calc((100% - 1.2rem)/4 + .3rem);background:var(--lilas1);outline:1.5px solid var(--lilas);outline-offset:-1.5px;opacity:0;z-index:-1;transition:opacity .15s}
 .grande .hs i{transition:opacity .15s,transform .2s}.grande.mira .hs i{opacity:.25}.grande.mira .hs i{--o:1}
-.grande.mira:not(.muda) .hs::after{opacity:.45}.grande.muda .troca .hs::after{opacity:.6}.grande.muda.mira .troca .hs i{opacity:1}
+.grande.mira:not(.muda) .hs::after,.grande.muda .troca .hs::after{opacity:1}
 .grande .tr.troca{animation:pula .32s cubic-bezier(.3,1.5,.6,1)}@keyframes pula{40%{transform:translateY(-.5rem) scale(1.08)}}
-.show .qt{font-variant-numeric:tabular-nums}
-@media(max-height:700px) and (min-width:861px){.show{padding-top:.9rem;padding-bottom:.9rem;row-gap:.8rem}.show .esq{gap:.8rem}.show.pega .balao{min-height:12.2rem;padding-top:.9rem;padding-bottom:.9rem}}
-@media(max-width:860px){.trilho.grande{grid-template-columns:repeat(4,1fr);gap:.3rem}.grande .tr{min-height:2rem;padding:.25rem .3rem}.grande .hs{gap:.2rem}.grande .fs{width:1.05rem}.grande .hs::after{inset:-.15rem auto -.15rem calc((100% + .2rem)/4*var(--k) - .08rem);width:calc((100% - .6rem)/4 + .16rem)}
-.antes .pal{display:none}.show.pega .balao{min-height:9.5rem}}
+@media(max-height:700px) and (min-width:861px){.show{padding-top:.9rem;padding-bottom:.9rem;row-gap:.8rem}.show .esq{gap:.8rem}}
+@media(max-width:860px){.trilho.grande{grid-template-columns:repeat(4,1fr);gap:.3rem}.grande .tr{min-height:2rem;padding:.25rem .3rem}.grande .hs{gap:.2rem}.grande .fs{width:min(1.05rem,100%)}.grande .hs::after{inset:-.15rem auto -.15rem calc((100% + .2rem)/4*var(--k) - .08rem);width:calc((100% - .6rem)/4 + .16rem)}}
 .grande.mira[data-k="0"] .hs i:nth-child(1),.grande.mira[data-k="1"] .hs i:nth-child(2),.grande.mira[data-k="2"] .hs i:nth-child(3),.grande.mira[data-k="3"] .hs i:nth-child(4){opacity:1}
-.show.pega .pal{margin-bottom:1.2rem}.show.pega .pista{position:relative;z-index:2}
+
+/* what can be dragged: blue edge, grip dots and a block behind, as in the challenge of lesson 2 */
+.pega .solta4 .vai1:not([data-fixo]){border:2px solid var(--azul);box-shadow:.25rem .25rem 0 var(--lilas);position:relative}
+.pega .solta4 .vai1[data-fixo]::before{visibility:hidden}
+.pega .solta4 .vai1::before{content:'';flex:none;width:.75rem;height:1.25rem;background:radial-gradient(circle,var(--azul) .125rem,transparent .1406rem) 0 0/.375rem .4167rem}
+.pega .solta4 .pc.vai1::before{position:absolute;left:.4rem;top:.4rem}
+.pega .solta4 .vai1:not([data-fixo]):not(.arr):hover{translate:-2px -2px;box-shadow:.4375rem .4375rem 0 var(--lilas)}
+.pega .solta4 .vai1.arr{box-shadow:.625rem .625rem 0 rgba(12,12,14,.25)}
+.pega .solta4 .cod1{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem .6rem}
+.pega .solta4 .cart{padding-left:.8rem;gap:.6rem}
+.fantasma{position:fixed;left:0;top:0;z-index:50;pointer-events:none;color:var(--preto)}.fantasma .ic{width:3.5rem;height:3.5rem;margin:-.25rem 0 0 -1.5rem;fill:#fff;stroke-width:1.5}
+.pega:has(.solta4 .sel) .jan .vg:not(.cheio){border-color:#fff;color:#fff}.pega[data-a=corte]:has(.solta4 .sel) .jan button.pc:not(.novo){outline:.25rem solid var(--lilas);outline-offset:.2rem}
+@media(max-width:860px){.pega .solta4 .vai1::before{width:.5625rem;height:1rem;background-size:.28rem .33rem}.pega .solta4 .cart{padding:.3rem .4rem;gap:.3rem}.pega .solta4 .cart .fs{width:1.4rem}.pega .solta4 .cod1{padding:.4rem .5rem;gap:.35rem}.fantasma .ic{width:3rem;height:3rem}}
+
+/* the strip: what is being learned on this screen */
+.etapa{display:flex;align-items:center;gap:1rem;min-height:2.25rem;background:var(--lilas);color:var(--preto);padding:.2rem 1.5rem;font-size:1.1875rem;line-height:1.25}
+.etapa b{font-size:1rem;font-weight:400;white-space:nowrap}.etapa strong{font-weight:600}
+.cena:has(.etapa){padding-top:1rem;gap:1.1rem}
+@media(min-width:861px){.cena:has(.etapa){padding-top:.7rem;gap:.75rem}.etapa{min-height:2rem}.cena:has(.etapa) .fala .dan{width:6.5rem}.cena:has(.etapa) .balao{min-height:7.75rem;padding-top:.6rem;padding-bottom:.7rem}.cena:has(.etapa) .bancada{min-height:12.4rem}.cena:has(.cmp) .grande .tr{min-height:2.35rem}.cena.pega:has(.cmp) .balao{min-height:8.4rem}}
+@media(max-width:860px){.etapa{display:block;padding:.35rem .75rem;font-size:1rem}.etapa b{display:none}.cena:has(.etapa){padding-top:.6rem;gap:.7rem}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}}
 </style>
 </head>
@@ -354,7 +375,7 @@ body.noite{background:#0C0C0E;color:#fff;--s1:#5F8BEC;--s3:#fff;--papel:#1B1C21;
 <header><div class="topo">
   <img class="w" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjEyMSIgdmlld0JveD0iMCAwIDQwMCAxMjEiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik04MS4yNjY5IDEyMC4zNEw1Ny41ODE2IDIxLjI3MDJDNTYuODMzOCAxOC4yNjI3IDU1Ljg1NDkgMTYuMzMwMyA1NC42MDQgMTUuMzY0MUM1My4zMzk1IDE0LjM4NDIgNTEuMjMyIDEzLjkwNzkgNDguMTE4NCAxMy45MDc5QzQ1LjAwNDggMTMuOTA3OSA0Mi44OTczIDE0LjM4NDIgNDEuNjMyOCAxNS4zNjQxQzQwLjM4MTkgMTYuMzQzOSAzOS40MDMgMTguMjc2MyAzOC42NTUyIDIxLjI3MDJMMTQuOTgzNSAxMjAuMzRIMEwyNC41MTQ3IDE3Ljc0NTZDMjUuODYwOCAxMi40NTE4IDI4Ljc0MzIgOC4xMTA3IDMzLjA2NyA0Ljg4NTQ3QzM3LjQwNDMgMS42NDY2NCA0Mi40NjIyIDAgNDguMTE4NCAwQzUzLjc3NDYgMCA1OC44MzI1IDEuNjQ2NjQgNjMuMTY5OCA0Ljg4NTQ3QzY3LjQ5MzYgOC4xMjQzMSA3MC4zNjI0IDEyLjQ1MTggNzEuNzIyMSAxNy43NzI4TDk2LjIzNjggMTIwLjM0SDgxLjI1MzNIODEuMjY2OVoiIGZpbGw9IndoaXRlIj48L3BhdGg+CjxwYXRoIGQ9Ik0xMjguMDEyIDBIMTEzLjQ1VjEyMC4zNEgxMjguMDEyVjBaIiBmaWxsPSJ3aGl0ZSI+PC9wYXRoPgo8cGF0aCBkPSJNMTc5LjIgMTIwLjM0M0MxNjkuNTQ3IDEyMC4zNDMgMTYyLjAxNCAxMTcuNzAzIDE1Ni44MiAxMTIuNTA0QzE1MS42MjYgMTA3LjMwNiAxNDguOTg4IDk5Ljc2NjUgMTQ4Ljk4OCA5MC4xMDQ0VjMzLjI2MTVIMTYzLjU1Vjg4LjYwNzVDMTYzLjU1IDkzLjY4MzUgMTYzLjkzMSA5Ny4zMDM0IDE2NC42OTMgOTkuNjcxMkMxNjUuNTM1IDEwMi4yNyAxNjcuMTY3IDEwNC4wOTQgMTY5LjUzMyAxMDUuMDc0QzE3MS43MDggMTA1Ljk4NiAxNzUuMDQgMTA2LjQyMSAxNzkuNjkgMTA2LjQyMUgyMTQuNzgyVjMzLjI2MTVIMjI5LjM0NFYxMjAuMzQzSDE3OS4yWiIgZmlsbD0id2hpdGUiPjwvcGF0aD4KPHBhdGggZD0iTTI1MC4zNiAxMjAuMzQzVjYzLjQ5OTdDMjUwLjM2IDUzLjg1MTIgMjUzLjE0OCA0Ni4zMjU3IDI1OC42NTQgNDEuMTI3MkMyNjQuMTg4IDM1LjkxNTEgMjcyLjExNSAzMy4yNjE1IDI4Mi4yMzEgMzMuMjYxNUgyOTguNjU1VjQ3LjE2OTRIMjgxLjA3NUMyNzYuNDI1IDQ3LjE2OTQgMjczLjA5NCA0Ny42MTg1IDI3MC45MTggNDguNTE2N0MyNjguNTUzIDQ5LjUxMDEgMjY2LjkyMSA1MS4zMiAyNjYuMDc4IDUzLjkxOTNDMjY1LjMwMyA1Ni4yODcyIDI2NC45MzYgNTkuOTA3IDI2NC45MzYgNjQuOTgzVjEyMC4zMjlIMjUwLjM3NEwyNTAuMzYgMTIwLjM0M1oiIGZpbGw9IndoaXRlIj48L3BhdGg+CjxwYXRoIGQ9Ik0zNDAuODY5IDEyMC4zNDNDMzM3LjAzNSAxMjAuMzQzIDMzMy40NzIgMTE5LjM3NiAzMzAuMjY0IDExNy40NThDMzI3LjA0MSAxMTUuNTM5IDMyNC40MzEgMTEyLjkyNiAzMjIuNTE0IDEwOS43MDFDMzIwLjU5NiAxMDYuNTAzIDMxOS42MzEgMTAyLjkyNCAzMTkuNjMxIDk5LjA4NjFDMzE5LjYzMSA5NC43MzEzIDMyMC44OTYgOTAuNjg5NiAzMjMuMzg0IDg3LjA1NjFDMzI1Ljg3MiA4My40MjI2IDMyOS4xNzYgODAuNzk2MiAzMzMuMjE0IDc5LjI0NDhMMzg1LjIyMSA1OS4yNjc0TDM4NS4xMTIgNTguMjE5NkMzODQuOTIyIDU2LjQ2NDEgMzg0LjY1IDU1LjA2MjQgMzg0LjI4MyA1My45MzI5QzM4My40NCA1MS4zMzM2IDM4MS44MDggNDkuNTEwMSAzNzkuNDQzIDQ4LjUxNjdDMzc3LjI2NyA0Ny42MDQ5IDM3My45MzYgNDcuMTY5NCAzNjkuMjg2IDQ3LjE2OTRIMzIxLjMwNFYzMy4yNjE1SDM2OC4xM0MzNzguMjQ2IDMzLjI2MTUgMzg2LjE3MyAzNS45MDE1IDM5MS43MDcgNDEuMTI3MkMzOTcuMjEzIDQ2LjMyNTcgNDAwLjAwMSA1My44NTEyIDQwMC4wMDEgNjMuNDk5N1YxMDMuMDczQzQwMC4wMDEgMTA3Ljg1IDM5OC4zNTUgMTExLjgyNCAzOTQuOTk3IDExNS4yNTNDMzkxLjYyNSAxMTguNjY5IDM4Ny42MjggMTIwLjMyOSAzODIuNzYgMTIwLjMyOUgzNDAuODk2TDM0MC44NjkgMTIwLjM0M1pNMzM4LjU1OCA5Mi44MjYxQzMzNi42ODEgOTMuNDkzIDMzNS41MjYgOTQuMjY4NiAzMzQuOTY4IDk1LjIzNDlDMzM0LjQ1MSA5Ni4xMTk0IDMzNC4yMDcgOTcuNTA3NSAzMzQuMjA3IDk5LjU3NkMzMzQuMjA3IDEwMi4zMzkgMzM0LjY1NSAxMDQuMDggMzM1LjYwNyAxMDUuMDMzQzMzNi41NTkgMTA1Ljk4NiAzMzguMjMxIDEwNi40MzUgMzQwLjg4MyAxMDYuNDM1SDM4Mi43NDdDMzgzLjIzNiAxMDYuNDM1IDM4My45NDMgMTA2LjI5OSAzODQuNjIzIDEwNS42MThDMzg1LjE1MyAxMDUuMDg3IDM4NS40MzkgMTA0LjQzNCAzODUuNDM5IDEwMy43NFY3NC43Njc2TDMzOC41NTggOTIuODI2MVoiIGZpbGw9IndoaXRlIj48L3BhdGg+Cjwvc3ZnPg==" alt="Alura"><img class="s" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTQ4IiBoZWlnaHQ9IjE4NCIgdmlld0JveD0iMCAwIDE0OCAxODQiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik0xMjQuOTQ4IDE4My45OTZMODguNTMxOCAzMi41MjE0Qzg3LjM4MiAyNy45MjMgODUuODc2OSAyNC45Njg0IDgzLjk1MzYgMjMuNDkxMUM4Mi4wMDk1IDIxLjk5MyA3OC43NjkyIDIxLjI2NDggNzMuOTgyIDIxLjI2NDhDNjkuMTk0OCAyMS4yNjQ4IDY1Ljk1NDYgMjEuOTkzIDY0LjAxMDUgMjMuNDkxMUM2Mi4wODcyIDI0Ljk4OTIgNjAuNTgyMSAyNy45NDM4IDU5LjQzMjMgMzIuNTIxNEwyMy4wMzcxIDE4My45OTZIMEwzNy42OTEzIDI3LjEzMjNDMzkuNzYwOSAxOS4wMzg0IDQ0LjE5MjcgMTIuNDAxIDUwLjg0MDQgNy40Njk3MkM1Ny41MDkxIDIuNTE3NjUgNjUuMjg1NiAwIDczLjk4MiAwQzgyLjY3ODQgMCA5MC40NTUgMi41MTc2NSA5Ny4xMjM2IDcuNDY5NzJDMTAzLjc3MSAxMi40MjE4IDEwOC4xODIgMTkuMDM4NCAxMTAuMjczIDI3LjE3NEwxNDcuOTY0IDE4My45OTZIMTI0LjkyN0gxMjQuOTQ4WiIgZmlsbD0id2hpdGUiPjwvcGF0aD4KPC9zdmc+" alt="">
   <h1><span>Desafio: </span>Sexta-feira, 18h</h1>
-  <ol id="pil" aria-label="Os quatro passos"><li>Função</li><li>Parâmetro</li><li>Retorno</li><li>Mudança</li></ol>
+  <ol id="pil" aria-label="Os quatro passos"><li>Função</li><li>Parâmetro</li><li>Duas funções</li><li>Mudança</li></ol>
   <span id="hora">18:00</span><button id="som" aria-pressed="true" aria-label="Som" title="Som ligado"></button>
 </div></header>
 <main id="m"></main>
@@ -420,13 +441,26 @@ function confete(b){ // a small party for each right answer
     e.style.cssText=`position:fixed;z-index:40;pointer-events:none;left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;width:10px;height:10px;background:${cor[k%4]};border-radius:${k%3?'50%':'2px'}`;document.body.append(e);
     e.animate([{transform:'none',opacity:1},{transform:`translate(${Math.cos(g)*d*1.6}px,${Math.sin(g)*d-40}px) rotate(${g*200}deg)`,opacity:1,offset:.6},{transform:`translate(${Math.cos(g)*d*1.8}px,${Math.sin(g)*d+60}px) rotate(${g*300}deg)`,opacity:0}],{duration:850,easing:'cubic-bezier(.1,.7,.4,1)'}).onfinish=()=>e.remove()}
 }
+/* on a phone, the first tap after a drag may never become a click: when that happens, this makes the click */
+{let alvo=null,x=0,y=0,feito=-1e4,ult=null;const q=e=>e.target.closest&&!e.target.closest('.vai1:not([data-fixo])')&&e.target.closest('button,[role=button]');
+ addEventListener('pointerdown',e=>{alvo=e.pointerType==='touch'?q(e):null;x=e.clientX;y=e.clientY},true);
+ addEventListener('pointerup',e=>{const el=alvo;alvo=null;if(!el||q(e)!==el||Math.hypot(e.clientX-x,e.clientY-y)>10)return;ult=el;setTimeout(()=>{if(ult===el&&el.isConnected&&!el.disabled){ult=null;feito=performance.now();el.click()}},120)},true);
+ addEventListener('click',e=>{if(!e.isTrusted)return;if(performance.now()-feito<600){e.stopPropagation();e.preventDefault()}ult=null},true)}
+IC.mao=ic('<path d="M18 11V6a2 2 0 0 0-4 0M14 10V4a2 2 0 0 0-4 0v2M10 10.500V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.800 0-4.500-.860-5.990-2.340l-3.600-3.600a2 2 0 0 1 2.830-2.820L7 15"/>');
+/* a hand shows the gesture once, until the student touches something */
+function gesto(de,para,n=2){
+  if(CALMO||!de||!para)return;const a=de.getBoundingClientRect(),b=para.getBoundingClientRect(),h=document.createElement('div');h.className='fantasma';h.innerHTML=IC.mao;document.body.append(h);
+  const p=(r,k)=>`${r.left+r.width/2}px ${r.top+r.height*k}px`,fim=()=>{h.remove();removeEventListener('pointerdown',fim,true);removeEventListener('keydown',fim,true)};
+  h.animate([{translate:p(a,.72),opacity:0},{translate:p(a,.72),opacity:1,offset:.15},{translate:p(a,.72),scale:.8,opacity:1,offset:.28},{translate:p(b,.5),scale:.8,opacity:1,offset:.8},{translate:p(b,.5),opacity:0}],{duration:2300,delay:700,iterations:n,easing:'ease-in-out',fill:'both'}).onfinish=fim;
+  addEventListener('pointerdown',fim,true);addEventListener('keydown',fim,true)}
 /* sounds: made here, no files. Each one takes when (t) and where (o) */
-let ac=null,som=true,mestre,abafado,ruidoB;
+let ac=null,som=true,mestre,abafado,fundo,frente,ruidoB;
 function AC(){
   if(ac)return ac;
   ac=new (window.AudioContext||window.webkitAudioContext)();
   mestre=ac.createGain();mestre.gain.value=som?.62:0;const c=ac.createDynamicsCompressor();mestre.connect(c).connect(ac.destination);AC.fim=c;
   abafado=ac.createBiquadFilter();abafado.type='lowpass';abafado.frequency.value=520;const g=ac.createGain();g.gain.value=.85;abafado.connect(g).connect(mestre); // from inside the machine
+  fundo=ac.createGain();fundo.gain.value=.4;fundo.connect(mestre);frente=ac.createGain();frente.gain.value=1.7;frente.connect(mestre); // to compare one sound of the beat
   ruidoB=ac.createBuffer(1,ac.sampleRate/2,ac.sampleRate);const d=ruidoB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
   return ac;
 }
@@ -457,11 +491,11 @@ const trecho=i=>S.bat.map(x=>x==='som'?(S.p[i%4]||S.furo):x);
 
 /* player: sounds are booked ahead on the audio clock, and the screen follows the same clock */
 function para(){if(seq){clearInterval(seq.id);cancelAnimationFrame(seq.q);seq=null}}
-function musica({n,laco,fim,graves}){
+function musica({n,laco,fim,graves,foco}){ // foco: only the beat, with that position louder than the others (-1: none of them)
   para();const a=AC();a.resume();let k=0,prox=a.currentTime+.09,fila=[];const eu=seq={};
   const agenda=()=>{while(seq===eu&&prox<a.currentTime+.16){
     if(k>=(n.call?n():n)*4){if(!laco){fila.push([prox,()=>{para();fim&&fim()}]);clearInterval(eu.id);return}k=0}
-    const b=k>>2,h=k&3,t=prox;SOM[trecho(b)[h]](t);const g=GRAU[S.n[b%4]];if(g!=null)nota(g+SALTO[h],t);if(graves&&g!=null&&h!==1)baixo(g,t);
+    const b=k>>2,h=k&3,t=prox;SOM[trecho(b)[h]](t,foco==null?mestre:foco<0?mestre:h===foco?frente:fundo);const g=foco==null?GRAU[S.n[b%4]]:null;if(g!=null)nota(g+SALTO[h],t);if(graves&&g!=null&&h!==1)baixo(g,t);
     fila.push([t,()=>{danca(h);aoBater(b,h)}]);k++;prox+=T}};
   const quadro=()=>{if(seq!==eu)return;while(fila[0]&&fila[0][0]<=a.currentTime)fila.shift()[1]();if(seq===eu)eu.q=requestAnimationFrame(quadro)};
   eu.id=setInterval(agenda,30);agenda();quadro();
@@ -507,7 +541,7 @@ function abre(){
 /* 1 · by hand: the first one is free, the second must be the same. The slots stand where the function will appear */
 function mao(){
   hora('18:05');pilar(-1);nivel=0;
-  poe(BANCA('Arraste 4 sons e faça uma batida.','Misture como quiser.',`<div class="cx4"><div class="nome"></div><div class="jan">${'<span class="vg"></span>'.repeat(4)}</div></div>`,PISTA()));
+  poe(BANCA(0,'Arraste 4 sons e faça uma batida.','Misture como quiser.',`<div class="cx4"><div class="nome"></div><div class="jan">${'<span class="vg"></span>'.repeat(4)}</div></div>`,PISTA()));
   let v=[],ok=0,livre=true;const P=$('.solta4',M),V=$$('.cx4 .vg',M),R=$('.cx4 .nome',M);quantos(0);luzArrasto();
   P.innerHTML=['tum','tss','pá'].map(n=>`<span class="lugar">${PC(n,'button','vai1')}</span>`).join('');
   const vazias=()=>V.filter(x=>!x.classList.contains('cheio')),rot=()=>R.textContent=`${ok+1}º trecho`;rot();
@@ -518,7 +552,7 @@ function mao(){
     diz('');SOM[n](ja());v[i]=n;x.className='vg cheio';x.innerHTML=PC(n,'span','salta');p.style.translate='';
     if(!vazias().length)fecha();
   };
-  $$('.pc',P).forEach(p=>arrasta(p,{alvo:'.cx4 .vg:not(.cheio),.cx4',solta:d=>poeEm(p,d.classList.contains('vg')?d:vazias()[0]),toque:()=>poeEm(p,vazias()[0])}));
+  $$('.pc',P).forEach(p=>arrasta(p,{alvo:'.cx4 .vg:not(.cheio),.cx4',solta:d=>poeEm(p,d.classList.contains('vg')?d:vazias()[0]),toque:()=>poeEm(p,vazias()[0])}));gesto($('.pc',P),V[0],3);
   async function fecha(){
     livre=false;if(!ok)S.bat=[...v];await espera(380);pinta(ok,'cai');nivel=1;const k=ok;
     aoBater=(b,h)=>{acende($$('.tr',M)[k],h);V.forEach((x,z)=>x.firstElementChild.classList.toggle('soa',z===h))};await tocaAte({n:1});acende();$$('.soa',M).forEach(x=>x.classList.remove('soa'));quantos(++ok);
@@ -529,7 +563,10 @@ function mao(){
 
 /* scenes 1 to 4 share one bench: tray on the left, function on the right, always in the same place.
    Whatever goes into the function is dragged; a click only calls it */
-const BANCA=(h,p,maq,baixo)=>`<section class="cena pega">${fala(h,p)}<div class="bancada"><div class="solta4"></div>${maq}</div>${baixo}</section>`;
+/* the strip on top: what is being learned here, in one sentence */
+const ETAPAS=[['Antes de começar','Sem função','você repete tudo à mão.'],['Passo 1 de 4','Função','você escreve uma vez e chama quantas vezes quiser.'],['Passo 2 de 4','Parâmetro','a mesma função dá um resultado diferente a cada chamada.'],['Passo 3 de 4','Duas funções','cada função cuida de uma parte.'],['Passo 4 de 4','Mudança','mude a função, e muda em todos os lugares.']];
+const FAIXA=n=>{const [a,b,c]=ETAPAS[n];return`<div class="etapa"><b>${a}</b><p><strong>${b}:</strong> ${c}</p></div>`};
+const BANCA=(n,h,p,maq,baixo)=>`<section class="cena pega">${FAIXA(n)}${fala(h,p)}<div class="bancada"><div class="solta4"></div>${maq}</div>${baixo}</section>`;
 function luzArrasto(){const X=$('.pega',M),f=()=>X.classList.remove('arrastando');X.addEventListener('pointerdown',e=>{if(e.target.closest('.solta4 .vai1'))X.classList.add('arrastando')});X.addEventListener('pointerup',f);X.addEventListener('pointercancel',f)}
 /* a piece with one possible target: drag it there, or just click it. "entra" returns false to send it back */
 function leva(p,alvo,entra){
@@ -543,7 +580,7 @@ const gasta=p=>{p.dataset.fixo=1;p.classList.add('gasto');p.tabIndex=-1;p.setAtt
 /* 2 · function: put the sounds in, name it, call it */
 function maquina(){
   hora('18:10');pilar(0);nivel=0;
-  poe(BANCA('Crie uma função!','Arraste os 4 sons para dentro dela, na mesma ordem da sua batida.',MAQ('funcao <span class="vnome">?</span>',[1,2,3,4].map(n=>`<span class="vg" tabindex="0" role="button" aria-label="Posição ${n}">${n}</span>`).join('')),PISTA()));
+  poe(BANCA(1,'Crie uma função!','Arraste os 4 sons para dentro dela, na mesma ordem da sua batida.',MAQ('funcao <span class="vnome">?</span>',[1,2,3,4].map(n=>`<span class="vg" tabindex="0" role="button" aria-label="Posição ${n}">${n}</span>`).join('')),PISTA()));
   const P=$('.solta4',M),V=$$('.jan .vg',M),m=$('.maq',M);luzArrasto();P.innerHTML=S.bat.map(n=>`<span class="lugar">${PC(n,'button','vai1')}</span>`).join('');
   [0,1].forEach(i=>pinta(i));quantos(2);
   const poeEm=(p,v)=>{ // the slot only takes the sound that was played in that position
@@ -554,7 +591,7 @@ function maquina(){
   };
   const vaga=d=>d.classList.contains('vg')?d:V.find(x=>!x.classList.contains('cheio')); // dropped anywhere on the function: next free slot
   $$('.pc',P).forEach(p=>arrasta(p,{alvo:'.maq .vg,.maq .corpo',solta:d=>poeEm(p,vaga(d)),toque:()=>{SOM[p.dataset.s](ja());seleciona(p)}}));
-  V.forEach(v=>{v.onclick=()=>{const p=$('.sel',P);if(p)poeEm(p,v)};v.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();v.click()}}});
+  V.forEach(v=>{v.onclick=()=>{const p=$('.sel',P);if(p)poeEm(p,v)};v.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();v.click()}}});gesto($('.pc',P),V[0]);
   async function nomeia(){
     await espera(450);m.classList.add('vai');aoBater=(x,h)=>V.forEach((q,z)=>q.firstElementChild.classList.toggle('soa',z===h));await tocaAte({n:1});$$('.soa',M).forEach(q=>q.classList.remove('soa'));m.classList.remove('vai');
     manda('Agora, dê um nome para ela.','Arraste o nome que diz o que a função faz.');$('.vnome',M).classList.add('chama');
@@ -563,7 +600,7 @@ function maquina(){
     $$('button',P).forEach(b=>leva(b,'.maq .vnome,.maq .corpo',()=>{
       const n=b.dataset.s;if(NAO[n]){treme($('.vnome',M));diz(NAO[n],'ruim');return false}
       bom();P.innerHTML='';$('.nome code',M).innerHTML='funcao <span class="salta" style="display:inline-block">batida()</span>';chama();
-    }));
+    }));gesto($('button',P),$('.vnome',M));
   }
   function chama(){
     let ped=2,tocou=2,on=false;manda('Função criada! Agora chame pelo nome.','Cada clique em <b>batida()</b> toca os 4 sons. Clique até completar a música.');
@@ -584,19 +621,19 @@ function maquina(){
 /* 3 · parameter: open an entrance and put a sound in it */
 function parametro(){
   hora('18:15');pilar(1);nivel=1;S.p=[];S.n=[];S.bat=S.bat.map(x=>x==='som'?S.furo:x);
-  poe(BANCA('Crie um parâmetro!','A função toca sempre os mesmos sons. Arraste <b>som</b> para o lugar de um deles, e você escolhe esse som a cada chamada.',MAQ('funcao batida()',S.bat.map(n=>PC(n,'button')).join('')),PROG()));
+  poe(BANCA(2,'Crie um parâmetro!','A função toca sempre os mesmos sons. Arraste <b>som</b> para o lugar de um deles, e você escolhe esse som a cada chamada.',MAQ('funcao batida()',S.bat.map(n=>PC(n,'button')).join('')),PROG()));
   let E;const P=$('.solta4',M),J=$('.jan',M),m=$('.maq',M);luzArrasto();
   P.innerHTML=`<button class="cart vai1 tok">${F('som')}<span><small>parâmetro</small>som</span></button>`;const tok=$('button',P);
   $('.cena',M).dataset.a='corte';
-  arrasta(tok,{alvo:'.jan .pc',solta:d=>{abreEntrada(d.dataset.s)},toque:()=>seleciona(tok)});
-  $$('button',J).forEach(b=>b.onclick=()=>abreEntrada(b.dataset.s));
-  function abreEntrada(x){
-    S.furo=x;SOM[x](ja());S.bat=S.bat.map(y=>y===x?'som':y);bom();
+  arrasta(tok,{alvo:'.jan .pc',solta:d=>{abreEntrada($$('.pc',J).indexOf(d))},toque:()=>seleciona(tok)});
+  $$('button',J).forEach((b,i)=>b.onclick=()=>abreEntrada(i));gesto(tok,$('.pc',J));
+  function abreEntrada(q){ // only the sound where it was dropped
+    const x=S.bat[q];S.furo=x;SOM[x](ja());S.bat[q]='som';bom();
     J.innerHTML=S.bat.map(n=>PC(n,'span',n==='som'?'novo salta':'')).join('');$('.nome code',M).innerHTML='funcao batida(<em>som</em>)';E=$('.nome em',M);
     manda('Parâmetro criado! Agora escolha o som.','Arraste um som para os parênteses. Cada som é uma chamada: faça 4.');
     P.innerHTML=[x,...ORD.filter(y=>!['tum','tss','pá'].includes(y))].map(n=>`<button class="cart" data-s="${n}">${F(n)}${n}</button>`).join('');
     let i=0,livre=true;
-    $$('button',P).forEach(c=>leva(c,'.maq .nome em,.maq .corpo',()=>{if(!livre)return false;livre=false;gasta(c);faz(c.dataset.s)}));
+    $$('button',P).forEach(c=>leva(c,'.maq .nome em,.maq .corpo',()=>{if(!livre)return false;livre=false;gasta(c);faz(c.dataset.s)}));gesto($('button',P),E);
     async function faz(s){
       S.p[i]=s;E.textContent=s;J.innerHTML=S.bat.map((n,k)=>PC(trecho(i)[k],'span',n==='som'?'novo salta':'')).join('');m.classList.add('vai');
       trecho(i).forEach((x,k)=>SOM[x](ja()+k*T));danca(0);await espera(T*2000);danca(0);await espera(T*2000);m.classList.remove('vai');
@@ -604,102 +641,97 @@ function parametro(){
       await espera(200);E.textContent='som';J.innerHTML=S.bat.map(n=>PC(n,'span',n==='som'?'novo':'')).join('');
       if(++i<4){diz(['Primeira chamada pronta. Mais 3.','Mesma função, outro som! Mais 2.','Só mais uma.'][i-1],'');livre=true;return}
       P.innerHTML='';manda('Toca!','Uma função só, quatro sons.');nivel=2;aoBater=noProg;await tocaAte({n:4});semVez();
-      fecho('Agora, sim!','Com o <b>parâmetro</b>, a mesma função toca sons diferentes. Quem chama escolhe.','Pôr uma melodia',retorno,3);
+      fecho('Agora, sim!','Com o <b>parâmetro</b>, a mesma função toca sons diferentes. Quem chama escolhe.','Pôr uma melodia',melodia,3);
     }
   }
 }
 
-/* 4 · return, as in the video (f = converterCparaF(c)): the result goes to m, and m stays empty until the function returns */
+/* 4 · a second function: it gets one note, works out the other three and plays them, the same way batida plays its sounds */
 const ESC=['dó','ré','mi','fá','sol','lá','si'],NOMES=n=>SALTO.map(d=>ESC[(ESC.indexOf(n)+d)%7]);
 const REC=SALTO.map(d=>d?`nota<br>+ ${d}`:'nota');
-const CXM='<div class="cxm inv" role="status"><code>m</code><div class="den"></div></div>';
-function retorno(){
+function melodia(){
   hora('18:20');pilar(2);nivel=2;S.n=[];
-  poe(BANCA('Falta uma melodia!','Esta função recebe uma nota e monta outras 3 a partir dela. Arraste uma nota para os parênteses.',MAQ('funcao melodia(<em>nota</em>)',`<div class="notas">${SALTO.map((d,k)=>`<i style="--k:${d/7}">${REC[k]}</i>`).join('')}</div>`,{depois:'<div class="lin falta inv">?</div>',lado:CXM}),PROG()));
-  const P=$('.solta4',M),m=$('.maq',M),E=$('.nome em',M),L=$('.lin',M),N=$$('.notas i',M),X=$('.cxm',M),D=$('.den',M);let ret=false,i=0,livre=true,atual;luzArrasto();
-  async function monta(vezes=1){ // silent: the function only builds the notes, inside
-    E.textContent=atual;m.classList.add('vai');
-    for(let v=0;v<vezes;v++){limpa();await espera(200);for(let k=0;k<4;k++){N[k].classList.add('on');N[k].textContent=NOMES(atual)[k];await espera(T*1000)}}
-    m.classList.remove('vai');
+  poe(BANCA(3,'Falta uma melodia!','A função <b>melodia</b> recebe uma nota e toca mais 3 a partir dela. Arraste uma para os parênteses.',MAQ('funcao melodia(<em>nota</em>)',`<div class="notas">${SALTO.map((d,k)=>`<i style="--k:${d/7}">${REC[k]}</i>`).join('')}</div>`),PROG()));
+  const P=$('.solta4',M),m=$('.maq',M),E=$('.nome em',M),N=$$('.notas i',M);let i=0,livre=true;luzArrasto();
+  P.innerHTML=Object.keys(GRAU).map(n=>`<button class="cart" data-s="${n}">${n}</button>`).join('');
+  $$('button',P).forEach(b=>leva(b,'.maq .nome em,.maq .corpo',()=>{if(!livre)return false;livre=false;gasta(b);faz(b.dataset.s)}));gesto($('button',P),E);
+  async function faz(s){
+    const g=GRAU[s],q=NOMES(s);diz('');E.textContent=s;m.classList.add('vai');await espera(200);
+    const t=ja();SALTO.forEach((d,k)=>nota(g+d,t+k*T));
+    for(let k=0;k<4;k++){N[k].classList.add('on');N[k].textContent=q[k];if(!(k&1))danca(0);await espera(T*1000)}
+    m.classList.remove('vai');S.n[i]=s;const l=$$('.prog li',M)[i];l.innerHTML=CHAM(i);await espera(i?500:1100);
+    N.forEach((x,k)=>{x.classList.remove('on');x.innerHTML=REC[k]});E.textContent='nota';
+    if(++i<4){diz([`Você deu ${s}, e ela tocou ${q.join(', ')}. Mais 3.`,'Outra nota, outra melodia! Mais 2.','Só mais uma.'][i-1],'');livre=true;return}
+    P.innerHTML='';manda('Toca!','As duas funções juntas.');aoBater=noProg;await tocaAte({n:4});semVez();
+    fecho('Duas funções, uma música.','<b>batida</b> toca o ritmo e <b>melodia</b> toca as notas. Cada chamada é uma linha.','Animar a festa',virada,4);
   }
-  const limpa=()=>N.forEach((x,k)=>{x.classList.remove('on');x.innerHTML=REC[k]});
-  function notas(){
-    P.innerHTML=Object.keys(GRAU).map(n=>`<button class="cart" data-s="${n}">${n}</button>`).join('');
-    $$('button',P).forEach(b=>{if(S.n.includes(b.dataset.s))return gasta(b);
-      leva(b,'.maq .nome em,.maq .corpo',()=>{if(!livre)return false;livre=false;atual=b.dataset.s;gasta(b);ret?entrega():guarda()})});
-  }
-  async function guarda(){
-    await monta();X.classList.remove('inv');manda('Agora, toque a melodia.','A função já montou as notas. O resultado deve ir para <b>m</b>.');
-    P.innerHTML=`<code class="cham">m = melodia(<em>${atual}</em>)</code><button class="pri"><code>tocar m</code></button>`;
-    const b=$('button',P);b.focus({preventScroll:true});b.onclick=async()=>{b.disabled=true;treme(X);D.textContent='vazio';X.classList.add('nada');await espera(1100);cara('triste');
-      manda('Silêncio… m está vazio!','A função montou a melodia, mas não me entregou. Arraste a última linha, a que falta nela.');L.classList.remove('inv');linhas()};
-  }
-  async function entrega(){
-    await monta();const g=GRAU[atual];X.classList.remove('nada');X.classList.add('tem');D.innerHTML=NS(g);$$('.ns i',D).forEach((x,k)=>x.textContent=NOMES(atual)[k]);const y=$('.ns',D);
-    if(!CALMO){const a=$('.notas',M).getBoundingClientRect(),z=y.getBoundingClientRect();y.animate([{translate:`${a.left+a.width/2-z.left-z.width/2}px ${a.top+a.height/2-z.top-z.height/2}px`,scale:'2.4'},{translate:'0 0',scale:'1'}],{duration:420,easing:'cubic-bezier(.5,0,.3,1)'})}
-    await espera(450);
-    for(let k=0;k<4;k++){nota(g+SALTO[k],ja());acende(D,k);if(!(k&1))danca(0);await espera(T*1000)}
-    acende();limpa();S.n[i]=atual;$$('.prog li',M)[i].innerHTML=CHAM(i);E.textContent='nota';i++;
-    if(i===4){P.innerHTML='';manda('Toca!','As duas funções juntas.');aoBater=noProg;await tocaAte({n:4});semVez();return fecho('Fazer não é entregar.','<b>Retornar</b> entrega o resultado a quem chamou. Sem isso, <b>m</b> fica vazio.','Animar a festa',virada,4)}
-    if(i>1)diz(['','','Mais 2.','Só mais uma.'][i],'');livre=true;
-  }
-  function linhas(){
-    P.innerHTML=['exibir "Pronto!"','repetir 2 vezes','retornar trecho'].map(n=>`<button class="cod1">${n}</button>`).join('');livre=true;
-    $$('button',P).forEach((b,q)=>leva(b,'.maq .lin,.maq .corpo',()=>{if(!livre)return false;livre=false;testa(b,q);return q===2?undefined:false}));
-  }
-  async function testa(b,q){
-    diz('');L.textContent=b.textContent;L.className='lin ok';$$('.aviso',M).forEach(x=>x.remove());
-    if(q===2){ret=true;P.innerHTML='';await entrega();confete(X);bom();manda('Chegou! m recebeu a melodia.','Arraste as outras 3 notas. Cada uma é uma nova chamada.');return notas()}
-    await monta(q?2:1);
-    if(!q)$('.corpo',M).insertAdjacentHTML('beforeend','<span class="aviso">Pronto!</span>');
-    treme(X);await espera(450);L.className='lin falta';L.textContent='?';diz(q?'Ela montou 2 vezes, mas m continua vazio.':'Ela avisou que terminou, mas m continua vazio.','ruim');livre=true;
-  }
-  notas();
 }
 
 /* 5 · one change inside the function, and the whole song changes */
 const CHAO='<div class="chao">'+'<i></i>'.repeat(32)+'</div>',FEIXE=['#5F8BEC','#9E89DC','#fff'].map((c,i)=>`<i class="feixe" style="left:${8+i*26}%;background:${c}"></i>`).join('');
 const PALCO=()=>`<div class="pal" aria-hidden="true">${FEIXE}${CHAO}${DAN()}</div>`;
 const prox=x=>ORD[(ORD.indexOf(x)+1)%ORD.length];
-function virada(){ // one goal: swap one sound inside the function, and watch it reach the 16 calls one by one
-  hora('18:25');pilar(3);nivel=1;let n=0,livre=true;
-  poe(`<section class="show pega antes" data-a="corte"><div class="esq"><div class="balao"><div><h2>Falta animar!</h2><p class="sub">Os 16 trechos usam a função <b>batida</b>. Arraste um som novo para cima de um som dela e veja o que acontece com eles.</p><p class="fb" role="status"></p></div></div><div class="mexe"><div class="solta4"></div>${MAQ('funcao batida(<em>som</em>)','')}</div></div>${PALCO()}${PISTA()}</section>`);
-  const X=$('.show',M),J=$('.jan',M),P=$('.solta4',M),R=$('.trilho',M),Q=$('.qt',M);R.classList.add('grande');luzArrasto();
-  const trech=(j,c='')=>{const t=$$('.tr',M)[j];if(!t)return;t.innerHTML=`<div class="hs">${trecho(j).map(F).join('')}</div>`;t.className='tr cheio '+c}; // only the beat: the melody does not change here
-  for(let j=0;j<16;j++)trech(j);const conta=k=>Q.textContent=`${k} de 16 trechos mudaram`;conta(0);
-  const mira=i=>{R.classList.toggle('mira',i>=0);if(i>=0){R.style.setProperty('--k',i);R.dataset.k=i}}; // lights the same position in the 16
-  const segue=e=>{if(!X.isConnected)return removeEventListener('pointermove',segue);if(!livre)return;const d=X.classList.contains('arrastando')||$('.sel',P)?document.elementFromPoint(e.clientX,e.clientY)?.closest('.jan .pc:not(.novo)'):null;mira(d?$$('.pc',J).indexOf(d):-1)};addEventListener('pointermove',segue);
-  async function troca(p,i){
-    const s=p.dataset.s;livre=false;n++;diz('');if(n===1)para();acende();
-    S.bat[i]=s;SOM[s](ja());mostra(i);mira(i);R.classList.add('muda');conta(0);
-    for(let j=0;j<16;j++){await espera(n===1?130:50);if(!X.isConnected)return;trech(j,'troca');conta(j+1);if(n===1)toca(330+j*35,.07,.035)}
-    const t=`O ${i+1}º som virou “${s}” nos 16 trechos!`;
-    if(n===1){manda(t,'Você mexeu num lugar só, dentro da função. Sem ela, seriam 16 trocas à mão.');await espera(1500);if(!X.isConnected)return;festeja()}else $('.balao h2',M).textContent=t;
-    R.classList.remove('mira');livre=true;mostra();
+function virada(){ // the song is stopped: swap one sound inside the function, see it reach the 16 calls, hear before and now
+  hora('18:25');pilar(3);nivel=1;para();
+  let ant=S.bat,agora=S.bat,k=-1,n=0,livre=true; // k: the position swapped last
+  poe(BANCA(4,'Troque um som da função!','Os 16 trechos chamam <b>batida</b>. Arraste um som para o lugar de qualquer outro.',MAQ('funcao batida(<em>som</em>)',''),`<div class="pista"><div class="cap"><div class="cmp"></div><b class="qt" role="status"></b></div><div class="trilho grande" aria-hidden="true">${'<div class="tr"></div>'.repeat(16)}</div></div>`));
+  const C=$('.cena',M),J=$('.jan',M),P=$('.solta4',M),R=$('.trilho',M),Q=$('.qt',M),W=$('.cmp',M);luzArrasto();
+  const trech=(j,c='')=>{const t=$$('.tr',M)[j];t.innerHTML=`<div class="hs">${trecho(j).map(F).join('')}</div>`;t.className='tr cheio '+c}; // only the beat: the melody does not change here
+  const desce=ja=>{if(innerWidth<861&&(ja||R.getBoundingClientRect().bottom>innerHeight))R.scrollIntoView({block:'end',behavior:CALMO?'auto':'smooth'})}; // on the phone the 16 calls must be in sight; the balloon stays on top
+  const mira=i=>{R.classList.toggle('mira',i>=0);R.style.setProperty('--k',i);R.dataset.k=i}; // lights the same position in the 16
+  C.addEventListener('pointermove',e=>{if(!livre||$('[aria-pressed=true]',W))return;const d=document.elementFromPoint(e.clientX,e.clientY)?.closest('.jan .pc:not(.novo)');mira(d?$$('.pc',J).indexOf(d):k)}); // pointing at a sound shows where it plays
+  const funcao=c=>{J.innerHTML=S.bat.map((x,i)=>PC(x,'button',(x==='som'?'novo ':'')+(n?i===k?c:'':x==='som'?'':'alvo'))).join('');$$('button',J).forEach((b,i)=>b.onclick=()=>{const p=$('.sel',P);if(p)solta(p,i);else if(livre)diz('Arraste para cá um dos sons ao lado.','')})};
+  const poeBat=b=>{S.bat=b;funcao('mudou');for(let j=0;j<16;j++)trech(j)};
+  const diz16=()=>Q.textContent=n?`${S.bat===agora?'Agora: ':'Antes: '}“${S.bat[k]}” nos 16 trechos`:'16 trechos, 1 função';
+  function bandeja(){
+    P.innerHTML=['palma','moeda','laser','tambor','pá','tss','tum'].filter(x=>!agora.includes(x)).slice(0,4).map(x=>`<button class="cart vai1" data-s="${x}">${F(x)}${x}</button>`).join('');
+    $$('button',P).forEach(p=>arrasta(p,{alvo:'.jan .pc',solta:d=>solta(p,$$('.pc',J).indexOf(d)),toque:()=>{if(!livre)return;SOM[p.dataset.s](ja());seleciona(p);diz($('.sel',P)?'Agora, clique no som que sai da função.':'','')}}));
   }
-  const pode=i=>{if(!livre)return false;if(S.bat[i]!=='som')return true;diz('Este é o parâmetro: quem escolhe é a chamada. Troque outro.','');return false};
-  function mostra(k){
-    J.innerHTML=S.bat.map((x,i)=>PC(x,'button',(x==='som'?'novo ':'')+(i===k?'salta':''))).join('');
-    $$('button',J).forEach((b,i)=>b.onclick=()=>{const p=$('.sel',P);if(p){if(pode(i))troca(p,i)}else if(livre)diz('Arraste para cá um dos sons ao lado.','')});
-    P.classList.toggle('gasto',!livre);
-    P.innerHTML=['palma','moeda','laser','tambor','pá','tss','tum'].filter(x=>!S.bat.includes(x)).slice(0,3).map(x=>`<button class="cart vai1" data-s="${x}">${F(x)}${x}</button>`).join('');
-    if(livre)$$('button',P).forEach(p=>arrasta(p,{alvo:'.jan .pc',solta:d=>{const i=$$('.pc',J).indexOf(d);if(!pode(i))return false;troca(p,i)},toque:()=>{SOM[p.dataset.s](ja());seleciona(p)}}));
+  function comparar(){
+    const b=(x,t,q)=>`<button data-q="${q}" aria-pressed="false">${TOCAR}<span>${t} “${x[k]}”</span>${F(x[k])}</button>`;
+    W.innerHTML=n?b(ant,'Antes:','ant')+b(agora,'Agora:','agora'):`<button data-q="agora" aria-pressed="false">${TOCAR}<span>Ouvir a batida</span></button>`;
+    $$('button',W).forEach(x=>x.onclick=()=>{if(livre)ouve(x.dataset.q==='ant'?ant:agora)});
   }
-  function festeja(){
-    hora('18:30');document.body.classList.add('noite');X.classList.remove('antes');nivel=3;if(innerWidth<861)scrollTo({top:0,behavior:CALMO?'auto':'smooth'});
-    [0,250,500].forEach(x=>setTimeout(()=>{const r=$('.pal',M);if(r)confete(r)},x));festa();musica({n:16,laco:true,graves:true});
-    const f=$('.show .balao>div',M);f.insertAdjacentHTML('beforeend',`<button class="segue">${SEG('Ver o código que eu fiz',0)}</button>`);$('button',f).onclick=final;
+  function calaTudo(){para();acende();$$('.soa',J).forEach(x=>x.classList.remove('soa'));$$('button',W).forEach(x=>x.setAttribute('aria-pressed',false))}
+  async function ouve(b){ // the drawing, the function and the sound always show the same beat
+    calaTudo();desce();if(S.bat!==b)poeBat(b);diz16();$(`[data-q=${b===agora?'agora':'ant'}]`,W).setAttribute('aria-pressed',true);
+    aoBater=(x,h)=>{acende($$('.tr',M)[x],h);$$('.pc',J).forEach((q,z)=>q.classList.toggle('soa',z===h))};
+    await tocaAte({n:4,foco:k});if(!C.isConnected)return;calaTudo();if(b!==agora){poeBat(agora);diz16()}
   }
-  mostra();aoBater=naPista;musica({n:16,laco:true});
+  function solta(p,i){
+    if(!livre)return false;const s=p.dataset.s;
+    if(agora[i]==='som'){diz('Este é o parâmetro: quem escolhe é a chamada. Troque qualquer outro.','');return false}
+    p.style.visibility='hidden';troca(s,i);
+  }
+  async function troca(s,i){
+    livre=false;diz('');calaTudo();if(S.bat!==agora)poeBat(agora);
+    n++;k=i;mira(k);ant=agora;agora=ant.map((x,z)=>z===i?s:x);S.bat=agora;funcao('mudou salta');P.classList.add('gasto');W.classList.add('inv');
+    $('.balao',M).classList.add('olha');manda('Olhe os 16 trechos!',`Todos chamam a função: “${ant[k]}” sai, “${s}” entra.`);R.classList.add('muda');desce();Q.textContent='0 de 16 trechos mudaram';SOM[s](ja());await espera(700);
+    for(let j=0;j<16;j++){if(!C.isConnected)return;trech(j,'troca');Q.textContent=`${j+1} de 16 trechos mudaram`;SOM[s](ja());await espera(n===1?190:110)}
+    await espera(500);if(!C.isConnected)return;R.classList.remove('muda');bandeja();comparar();W.classList.remove('inv');manda('Agora, ouça.',`O ${k+1}º som é “${s}”.`);await ouve(agora);if(!C.isConnected)return;
+    $('.balao',M).classList.remove('olha');P.classList.remove('gasto');livre=true;
+    const t='Mudou a função, mudou em todos os lugares!',d='Foi 1 troca em vez de 16. Ouça antes e agora, ou troque outro som.';
+    if(n===1)fecho(t,d,'Começar a festa',()=>{S.bat=agora;festeja()},0);else manda(t,d);desce(1);
+  }
+  C.dataset.a='corte';poeBat(agora);bandeja();comparar();diz16();gesto($('button',P),$('.alvo',J));
+}
+const TOCAR='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>';
+
+/* the prize: nothing to do here but to enjoy it */
+function festeja(){
+  hora('18:30');document.body.classList.add('noite');nivel=3;
+  poe(`<section class="show fim"><div class="esq"><div class="balao"><div><h2>Que comece a festa!</h2><p class="sub">Esta música é sua. Agora é só curtir.</p></div><button class="segue">${SEG('Ver o código que eu fiz',0)}</button></div></div>${PALCO()}${PISTA()}</section>`);
+  for(let j=0;j<16;j++)pinta(j);quantos(16);$('.segue',M).onclick=final;
+  [0,250,500].forEach(x=>setTimeout(()=>{const r=$('.pal',M);if(r)confete(r)},x));festa();aoBater=naPista;musica({n:16,laco:true,graves:true});
 }
 
 /* 6 · what they wrote without noticing */
 const LISTA=()=>`${S.bat.map((x,i)=>`<span class="h">${x}</span>`).join(', ')}`;
 function final(){
   hora('18:30');pilar(4);nivel=3;document.body.classList.add('noite');
-  poe(`<section class="cena"><div><h2>Desafio concluído: você escreveu esta música!</h2><p>Este é o código das suas escolhas.</p></div><div class="fimg"><div class="cod" tabindex="0" aria-label="O código da sua música"><div>funcao batida(<em>som</em>):</div><div class="fb1">    tocar ${LISTA()}</div><div> </div><div>funcao melodia(<em>nota</em>):</div><div class="fm">    trecho = [${['nota','nota + 2','nota + 4','nota + 7'].map(x=>`<span class="h">${x}</span>`).join(', ')}]</div><div>    retornar trecho</div><div> </div><div class="c">// Programa principal</div><div>repetir 4 vezes:</div>${[0,1,2,3].map(i=>`<div class="ln">    batida(<em>${S.p[i]}</em>) + tocar melodia(<em>${S.n[i]}</em>)</div>`).join('')}</div>
-  <div class="dir"><div class="num"><div><b>10</b>linhas</div><div><b>128</b>sons</div>${DAN()}</div>
-  <table class="par"><tr><th>No vídeo</th><th>Na sua música</th></tr><tr><td>${COD('converterCparaF')}</td><td>${COD('melodia')}</td></tr><tr><td>recebe ${COD('celsius')}</td><td>recebe ${COD('nota')}</td></tr><tr><td>retorna a temperatura em °F</td><td>retorna 4 notas</td></tr><tr><td>${COD('f = converterCparaF(c)')}</td><td>${COD(`m = melodia(${S.n[0]})`)}</td></tr></table>
+  poe(`<section class="cena"><div><h2>Desafio concluído: você escreveu esta música!</h2><p>Você aprendeu a escrever uma função, chamar quantas vezes quiser e mudar num lugar só.</p></div><div class="fimg"><div class="cod" tabindex="0" aria-label="O código da sua música"><div>funcao batida(<em>som</em>):</div><div class="fb1">    tocar ${LISTA()}</div><div> </div><div>funcao melodia(<em>nota</em>):</div><div class="fm">    tocar ${['nota','nota + 2','nota + 4','nota + 7'].map(x=>`<span class="h">${x}</span>`).join(', ')}</div><div> </div><div class="c">// Programa principal</div><div>repetir 4 vezes:</div>${[0,1,2,3].map(i=>`<div class="ln">    batida(<em>${S.p[i]}</em>) + melodia(<em>${S.n[i]}</em>)</div>`).join('')}</div>
+  <div class="dir"><div class="num"><div><b>9</b>linhas</div><div><b>128</b>sons</div>${DAN()}</div>
+  <table class="par"><tr><th>No vídeo</th><th>Na sua música</th></tr><tr><td>${COD('converterCparaF')}</td><td>${COD('melodia')}</td></tr><tr><td>recebe ${COD('celsius')}</td><td>recebe ${COD('nota')}</td></tr><tr><td>${COD('converterCparaF(c)')}</td><td>${COD(`melodia(${S.n[0]})`)}</td></tr><tr><td>fórmula nova, todas as conversões mudam</td><td>som novo, os 16 trechos mudam</td></tr></table>
   <div class="bts"><button class="pri livre">Criar a minha música</button><button class="sec par0" aria-pressed="false">Parar</button><button class="sec re">Refazer</button></div></div></div></section>`);
   const l=$$('.ln',M),x=$$('.fb1 .h',M),y=$$('.fm .h',M);
   aoBater=(b,h)=>{l.forEach((e,i)=>e.classList.toggle('vez',i===b%4));[x,y].forEach(z=>z.forEach((e,i)=>e.classList.toggle('ag2',i===h)))};
@@ -716,7 +748,7 @@ function livre(){
   const NT=Object.keys(GRAU),COM=[...ORD,'som'];
   const tudo=()=>{
     $('.jan',M).innerHTML=S.bat.map(x=>PC(x,'button',x==='som'?'novo':'')).join('');
-    $('.linhas',M).innerHTML=[0,1,2,3].map(i=>`<div>batida(<button data-t="p" data-i="${i}">${F(S.p[i])}${S.p[i]}</button>) + <span>tocar </span>melodia(<button data-t="n" data-i="${i}">${S.n[i]}</button>)</div>`).join('');
+    $('.linhas',M).innerHTML=[0,1,2,3].map(i=>`<div>batida(<button data-t="p" data-i="${i}">${F(S.p[i])}${S.p[i]}</button>) + melodia(<button data-t="n" data-i="${i}">${S.n[i]}</button>)</div>`).join('');
     $$('.jan button',M).forEach((b,i)=>b.onclick=()=>{S.bat[i]=COM[(COM.indexOf(S.bat[i])+1)%COM.length];tudo();$$('.jan button',M)[i].focus()});
     $$('.linhas button',M).forEach((b,k)=>b.onclick=()=>{const i=b.dataset.i;if(b.dataset.t==='p')S.p[i]=prox(S.p[i]);else S.n[i]=NT[(NT.indexOf(S.n[i])+1)%4];tudo();$$('.linhas button',M)[k].focus()});
   };
